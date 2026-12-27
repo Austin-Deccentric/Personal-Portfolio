@@ -98,7 +98,8 @@
   "pipelineNote": "Each step is keyed by (message_id, step). A failed step retries from where it stopped, so finished steps are never re-called or re-billed. Sending without an approval returns 409.",
   "screenshots": [
     { "src": "/projects/voicedesk/inbox.png", "alt": "VoiceDesk inbox listing customer voice notes with language, intent and status tags", "caption": "The inbox, with each note's language, intent and status." },
-    { "src": "/projects/voicedesk/note.png", "alt": "A Yorùbá voice note with its transcript, English translation and finished pipeline steps", "caption": "One note: the Yorùbá transcript beside its English translation." }
+    { "src": "/projects/voicedesk/note.png", "alt": "A Yorùbá voice note with its transcript, English translation and finished pipeline steps", "caption": "One note: the Yorùbá transcript beside its English translation." },
+    { "src": "/projects/voicedesk/draft.png", "alt": "A Pidgin voice note with its English translation, a drafted reply from an approved answer and an Approve button", "caption": "A Pidgin order, the drafted reply and its source answer. Nothing is sent until someone approves." }
   ],
   "story": [
     {
