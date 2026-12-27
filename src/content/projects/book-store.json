@@ -6,7 +6,7 @@
   "role": "Backend Engineer",
   "year": "2026",
   "status": "shipped",
-  "featured": true,
+  "featured": false,
   "repo": "https://github.com/Austin-Deccentric/Book-Store",
   "stack": ["Python 3.14", "FastAPI", "SQLModel", "PostgreSQL", "psycopg3", "Docker", "Ruff", "basedpyright"],
   "highlights": [

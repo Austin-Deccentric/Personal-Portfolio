@@ -25,8 +25,6 @@
     "uv"
   ],
   "highlights": [
-    "~6,100 LOC FastAPI backend and ~6,400 LOC Next.js + TypeScript frontend",
-    "183 pytest tests against real Postgres plus 35 Playwright end-to-end tests with axe accessibility checks",
     "Idempotent, resumable 4-step pipeline: transcribe → translate → tag intent → draft reply",
     "Approval gate: sending a reply without an approval record is rejected with HTTP 409",
     "Postgres job queue with SELECT … FOR UPDATE SKIP LOCKED instead of Redis",
@@ -38,7 +36,7 @@
   ],
   "problem": "Nigerian customers send voice notes instead of typing, often mixing Pidgin, Yorùbá, Igbo, Hausa and English in one sentence. A small business owner getting 80 voice notes a day can't listen to them all, agents don't speak every language, and generic chatbots built for typed English give wrong answers where money or health is involved.",
   "constraints": [
-    "A human approves every reply — the AI draft is stored separately from the sent reply",
+    "A human approves every reply: the AI draft is stored separately from the sent reply",
     "Drafts come only from the business's approved knowledge base; no match means a visible 'needs an agent' flag",
     "Every pipeline step can fail, and failures must be shown, not hidden",
     "Retrying a step must never transcribe, translate or bill twice",
@@ -55,7 +53,7 @@
     "Deployed on Vercel (web), Render (API, Docker) and Neon (Postgres), with Cloudinary for audio"
   ],
   "decisions": [
-    "Chose a Postgres job table over Redis — the volume is small, idempotency state lives in the DB anyway, and enqueueing in the same transaction removes a class of bugs",
+    "Chose a Postgres job table over Redis: the volume is small, idempotency state lives in the DB anyway, and enqueueing in the same transaction removes a class of bugs",
     "Chose ElevenLabs Scribe v2 over Whisper, which scores above 100% WER on Hausa, Igbo and Yorùbá and has no Pidgin support",
     "Made every step idempotent and resumable so a retry from the UI resumes at the failed step without repeating paid calls",
     "Kept vendors behind adapters so a new STT or LLM provider is one class, with no pipeline changes",

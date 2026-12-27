@@ -38,7 +38,7 @@ const {
 
 ---
 
-<Base title={`${title} — Augustine Chukwu`} description={description}>
+<Base title={`${title} | Augustine Chukwu`} description={description}>
   <Masthead slot="masthead">
     <nav aria-label="Breadcrumb" class="crumbs small">
       <a class="hit" href="/">Home</a><span aria-hidden="true">/</span><a class="hit" href="/projects">Projects</a><span
@@ -48,7 +48,7 @@ const {
 
     <div class="case-head">
       <p class="case-meta">
-        <span class="label">Case study · {category} · {year}</span>
+        <span class="label">{year}</span>
         <span class={`pill pill--${status}`}>{statusInfo[status].label}</span>
       </p>
       <h1>{title}</h1>
@@ -83,8 +83,7 @@ const {
     problem && (
       <section class="band" aria-labelledby="problem-title">
         <div class="problem container">
-          <p class="label">The problem</p>
-          <h2 id="problem-title" class="sr-only">Problem</h2>
+          <h2 id="problem-title">The problem</h2>
           <p class="problem-text">{problem}</p>
         </div>
       </section>

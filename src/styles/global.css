@@ -31,7 +31,7 @@
   --gutter: 24px;
   --radius: 16px;
   --header-h: 80px;
-  --road-h: 56px;
+  --road-h: 2px;
 
   color-scheme: light;
 }
@@ -205,16 +205,12 @@ main {
   padding-bottom: 72px;
 }
 
-/* Blue road with a dashed centre line closes every masthead. */
+/* A plain rule closes every masthead. */
 .road {
   position: relative;
   z-index: 1;
   height: var(--road-h);
-  background-color: var(--blue);
-  background-image: repeating-linear-gradient(90deg, rgba(250, 246, 239, 0.85) 0 56px, transparent 56px 84px);
-  background-size: 100% 6px;
-  background-position: 0 center;
-  background-repeat: no-repeat;
+  background-color: var(--border);
 }
 
 .section {
@@ -289,11 +285,8 @@ main {
 /* ── text helpers ─────────────────────────────────────── */
 
 .label {
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--blue);
 }
 
@@ -329,19 +322,11 @@ main {
   min-height: 44px;
 }
 
-/* Tilted mono label, used sparingly as a sticker. */
 .sticker {
   display: inline-block;
-  background: var(--blue);
-  color: var(--on-blue);
-  font-family: var(--mono);
-  font-size: 14px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 12px 18px;
-  border-radius: 8px;
-  transform: rotate(6deg);
-  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 /* ── buttons ──────────────────────────────────────────── */
@@ -591,7 +576,6 @@ main {
 @media (max-width: 767.98px) {
   :root {
     --gutter: 16px;
-    --road-h: 40px;
   }
 
   body {

@@ -7,14 +7,14 @@ export interface StackGroup {
 
 export const stackGroups: StackGroup[] = [
   {
-    name: 'Backend',
-    desc: 'APIs, data modelling and business logic',
-    items: ['Python', 'FastAPI', 'SQLModel', 'SQLAlchemy 2', 'Pydantic', 'PostgreSQL', 'Redis', 'Alembic', 'SlowAPI', 'APScheduler'],
-  },
-  {
     name: 'Frontend',
     desc: 'Interfaces, client state and the browser',
     items: ['TypeScript', 'React 19', 'Next.js', 'Tailwind CSS', 'shadcn/ui', 'Astro'],
+  },
+  {
+    name: 'Backend',
+    desc: 'APIs, data modelling and business logic',
+    items: ['Python', 'FastAPI', 'SQLModel', 'SQLAlchemy 2', 'Pydantic', 'PostgreSQL', 'Redis', 'Alembic', 'SlowAPI', 'APScheduler'],
   },
   {
     name: 'Infra',
