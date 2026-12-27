@@ -34,6 +34,8 @@ const {
   next,
   pipeline,
   pipelineNote,
+  screenshots,
+  story,
 } = project.data;
 
 ---
@@ -64,6 +66,19 @@ const {
   </Masthead>
 
   {
+    screenshots.length > 0 && (
+      <section class="shots container" aria-label={`${title} screenshots`}>
+        {screenshots.map((shot) => (
+          <figure class="shot">
+            <img src={shot.src} alt={shot.alt} loading="lazy" />
+            {shot.caption && <figcaption class="muted small">{shot.caption}</figcaption>}
+          </figure>
+        ))}
+      </section>
+    )
+  }
+
+  {
     pipeline.length > 0 && (
       <Section title="How it works" class="container">
         <ol class="pipeline">
@@ -91,7 +106,23 @@ const {
   }
 
   {
-    (highlights.length > 0 || decisions.length > 0) && (
+    story.length > 0 && (
+      <div class="story container">
+        {story.map((part) => (
+          <Section title={part.heading}>
+            <div class="prose">
+              {part.body.map((para) => (
+                <p>{para}</p>
+              ))}
+            </div>
+          </Section>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    story.length === 0 && (highlights.length > 0 || decisions.length > 0) && (
       <div class="row container">
         {highlights.length > 0 && (
           <Section title="Highlights" class="half card">
@@ -116,7 +147,7 @@ const {
   }
 
   {
-    (constraints.length > 0 || architecture.length > 0) && (
+    story.length === 0 && (constraints.length > 0 || architecture.length > 0) && (
       <div class="row container">
         {constraints.length > 0 && (
           <Section title="Constraints" class="half card">
@@ -262,8 +293,33 @@ const {
     padding-bottom: 56px;
   }
 
+  .shots {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .shot img {
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
   .problem-text {
-    font-family: var(--serif);
     font-size: clamp(20px, 2.6vw, 24px);
     line-height: 1.5;
   }

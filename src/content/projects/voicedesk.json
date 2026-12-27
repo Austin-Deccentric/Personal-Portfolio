@@ -96,5 +96,31 @@
     }
   ],
   "pipelineNote": "Each step is keyed by (message_id, step). A failed step retries from where it stopped, so finished steps are never re-called or re-billed. Sending without an approval returns 409.",
+  "screenshots": [
+    { "src": "/projects/voicedesk/inbox.png", "alt": "VoiceDesk inbox listing customer voice notes with language, intent and status tags", "caption": "The inbox, with each note's language, intent and status." },
+    { "src": "/projects/voicedesk/note.png", "alt": "A Yorùbá voice note with its transcript, English translation and finished pipeline steps", "caption": "One note: the Yorùbá transcript beside its English translation." }
+  ],
+  "story": [
+    {
+      "heading": "What it does",
+      "body": [
+        "Each voice note is transcribed, translated and tagged by intent, and VoiceDesk drafts a reply from the business's own approved answers. A staff member reads the draft, edits it if needed and approves it before anything is sent.",
+        "When no approved answer fits, the note is flagged for a person instead of guessed at. Customers can record from a page in their browser, or send notes over WhatsApp and Telegram."
+      ]
+    },
+    {
+      "heading": "What I built",
+      "body": [
+        "I designed and built it end to end: a Next.js and TypeScript inbox with live updates over Server-Sent Events, and a FastAPI and PostgreSQL backend. Owners and agents have separate roles, and each business's notes stay in its own workspace."
+      ]
+    },
+    {
+      "heading": "One hard problem",
+      "body": [
+        "Every step calls a paid AI service, so a retry must never pay twice. Each step is stored once per note, and a failed note resumes from the step that broke, so finished steps are never called again. The job queue lives in Postgres, saved in the same transaction as the note, so a note can't arrive without its job.",
+        "I chose ElevenLabs Scribe over Whisper, because Whisper's error rates on Hausa, Igbo and Yorùbá were too high and it has no Pidgin support. Languages with weaker results are labelled beta in the app."
+      ]
+    }
+  ],
   "order": 0
 }
