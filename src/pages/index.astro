@@ -1,193 +1,79 @@
 ---
 import Base from '../layouts/Base.astro';
-import ReadingRoomHero from '../components/hero/ReadingRoomHero.astro';
+import ValleyHero from '../components/hero/ValleyHero.astro';
+import ProductsLit from '../components/home/ProductsLit.astro';
 import Section from '../components/Section.astro';
-import { getCollection } from 'astro:content';
-
-const featured = (await getCollection('projects'))
-  .filter((p) => p.data.featured)
-  .sort((a, b) => a.data.order - b.data.order);
-
-// Featured projects, with KekeVest second.
-const projectItems = featured.map((p) => ({
-  title: p.data.title,
-  line: p.data.pitch ?? p.data.tagline,
-  href: `/projects/${p.id}`,
-  live: Boolean(p.data.live),
-}));
-const work = [
-  ...projectItems.slice(0, 1),
-  {
-    title: 'KekeVest',
-    line: 'Riders apply, get checked and pay weekly toward owning their keke, and fleet owners see every payment.',
-    href: '#kekevest',
-    live: true,
-  },
-  ...projectItems.slice(1),
-];
 ---
 
-<Base title="Augustine (Austin) Chukwu, fullstack engineer">
-  <ReadingRoomHero slot="masthead" />
-
-  <Section id="work" class="container">
-    <h2>Work</h2>
-    <ul class="work">
-      {
-        work.map((item) => (
-          <li>
-            <a class="work-item" href={item.href}>
-              <span class="work-title">
-                {item.title}
-                {item.live && <span class="work-live">Live</span>}
-              </span>
-              <span class="work-line">{item.line}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <p><a href="/projects" class="btn">See all projects</a></p>
-  </Section>
-
-  <Section id="kekevest" class="container">
-    <div class="kv">
-      <div class="kv-head">
-        <h2>KekeVest</h2>
-        <p class="kv-role">Co-founder and engineering lead</p>
-      </div>
-      <p class="kv-lede">
-        A lease-to-own platform for keke (tricycle) riders. Riders apply, get checked and pay
-        weekly toward owning their vehicle, and fleet owners see every vehicle and every payment.
-      </p>
-      <p class="kv-part">
-        I lead a five-person engineering team. I built the rider portal, the offers, contracts and
-        repayment schedules, and the payment ledger behind them.
-      </p>
-      <ul class="tags" aria-label="KekeVest stack">
-        <li class="tag">Next.js</li>
-        <li class="tag">TypeScript</li>
-        <li class="tag">FastAPI</li>
-        <li class="tag">SQLModel</li>
-        <li class="tag">PostgreSQL + PostGIS</li>
-        <li class="tag">Paystack</li>
-      </ul>
-      <div class="actions">
-        <a href="https://app.kekevest.com/" class="btn btn-primary" rel="noopener noreferrer">Open app.kekevest.com ↗</a>
-      </div>
-    </div>
-  </Section>
+<Base title="Augustine (Austin) Chukwu, fullstack engineer" overlayHeader>
+  <Fragment slot="masthead">
+    <ValleyHero />
+    <ProductsLit />
+  </Fragment>
 
   <Section id="about" class="container">
-    <h2>About</h2>
-    <div class="prose">
-      <p>
-        I build whole products: the screens people tap, the API behind them and the database under
-        that, plus AI features that draft answers a person approves. Before software I spent three
-        years writing Python for forecasting and data processing, which is where I learned to test
-        against real records.
-      </p>
-      <p>
-        Right now I lead engineering at KekeVest and keep improving
-        <a href="/projects/voicedesk">VoiceDesk</a>.
-      </p>
-      <p>
-        I'm open to remote fullstack and AI engineering roles. Email me at
-        <a href="mailto:chukwuaugust0@gmail.com">chukwuaugust0@gmail.com</a>.
-      </p>
+    <div class="about">
+      <img
+        class="about-photo"
+        src="/photo.jpg"
+        width="900"
+        height="1125"
+        alt="Augustine Chukwu"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="about-text">
+        <h2>I'm Austin.</h2>
+        <p>
+          I build web apps end to end: the pages people use, the API behind them and the database.
+          I work remotely, on UTC+1.
+        </p>
+        <div class="actions">
+          <a href="mailto:chukwuaugust0@gmail.com" class="btn btn-primary">Email me</a>
+        </div>
+      </div>
     </div>
   </Section>
 </Base>
 
 <style>
-  .work {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 2px solid var(--border);
+  .about {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 64px;
+    align-items: center;
   }
 
-  .work li {
-    border-bottom: 2px solid var(--border);
+  .about-photo {
+    display: block;
+    width: 320px;
+    height: 400px;
+    object-fit: cover;
+    object-position: 50% 14%;
+    border-radius: 160px 160px 8px 8px;
   }
 
-  .work-item {
+  .about-text {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 24px 0;
-    text-decoration: none;
-    color: var(--text);
+    gap: 16px;
+    max-width: 560px;
   }
 
-  .work-title {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    font-size: clamp(26px, 3.6vw, 32px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    color: var(--blue);
-  }
-
-  .work-item:hover .work-title {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-  }
-
-  .work-live {
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0;
-    color: var(--muted);
-  }
-
-  .work-line {
-    font-size: 18px;
-    max-width: 62ch;
-  }
-
-  .kv {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 40px;
-    border-radius: 24px;
-    background: var(--accent-tint);
-  }
-
-  .kv-head {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .kv-role {
-    font-weight: 600;
-    color: var(--muted);
-  }
-
-  .kv-lede {
-    font-size: 20px;
-    font-weight: 500;
-    max-width: 60ch;
-  }
-
-  .kv-part {
-    max-width: 68ch;
-    color: var(--text);
-  }
-
-  .kv .tag {
-    background: rgba(250, 246, 239, 0.7);
-    border-color: rgba(18, 53, 91, 0.25);
-    color: var(--text);
+  .about-text .actions {
+    margin-top: 16px;
   }
 
   @media (max-width: 767.98px) {
-    .kv {
-      padding: 24px;
+    .about {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .about-photo {
+      width: min(320px, 100%);
+      height: auto;
+      aspect-ratio: 4 / 5;
     }
   }
 </style>

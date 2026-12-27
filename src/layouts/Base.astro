@@ -3,6 +3,8 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  /** Lay the header over the page's masthead (used by the homepage hero). */
+  overlayHeader?: boolean;
 }
 
 import '../styles/global.css';
@@ -11,6 +13,7 @@ const {
   title,
   description = 'Fullstack engineer working in TypeScript, Next.js, Python and FastAPI. Co-founder of KekeVest.',
   ogImage,
+  overlayHeader = false,
 } = Astro.props;
 
 // Crawlers ignore relative og:image URLs, so resolve against the site.
@@ -33,7 +36,7 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#FAF6EF" />
+    <meta name="theme-color" content="#F6F5F0" />
     <title>{title}</title>
 
     <meta property="og:title" content={title} />
@@ -54,14 +57,14 @@ const nav = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="top">
+    <div class:list={["top", { "is-overlay": overlayHeader }]}>
       <header class="site-header container">
         <a class="wordmark hit" href="/" aria-label="Augustine Chukwu, home">
           <svg class="wordmark-mark" viewBox="10 6 100 104" aria-hidden="true" focusable="false">
@@ -81,7 +84,7 @@ const nav = [
               ))
             }
           </div>
-          <a class="nav-cta key" href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Say hello</a>
+          <a class="nav-cta" href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Say hello</a>
           <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
             <span class="sr-only">Menu</span>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">

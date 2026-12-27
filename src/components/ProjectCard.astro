@@ -47,11 +47,11 @@ const shownStack = stack.slice(0, 4);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
   }
 
   .pcard-title {
-    font-size: 26px;
+    font-size: var(--fs-l);
   }
 
   .pcard-link {
@@ -80,7 +80,7 @@ const shownStack = stack.slice(0, 4);
   }
 
   .pcard-desc {
-    font-size: 16px;
+    font-size: var(--fs-m);
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -89,7 +89,7 @@ const shownStack = stack.slice(0, 4);
 
   .pcard-cta {
     margin-top: auto;
-    padding-top: 4px;
+    padding-top: 8px;
     font-weight: 600;
     color: var(--blue);
   }

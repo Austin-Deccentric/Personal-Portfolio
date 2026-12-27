@@ -221,18 +221,18 @@ const {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
   }
 
   .case-tagline {
-    font-size: 22px;
+    font-size: var(--fs-l);
     font-weight: 600;
     max-width: 50ch;
     color: var(--text);
   }
 
   .case-desc {
-    font-size: 18px;
+    font-size: var(--fs-m);
     max-width: 64ch;
     color: var(--text);
   }
@@ -241,21 +241,21 @@ const {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px 12px;
+    gap: 8px 16px;
   }
 
   .pipeline {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    font-size: 15px;
+    gap: 16px;
+    font-size: var(--fs-s);
   }
 
   .stage {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
   }
 
   .arrow {
@@ -267,7 +267,7 @@ const {
     border: 1px solid var(--border);
     border-radius: 10px;
     background: var(--surface);
-    padding: 10px 16px;
+    padding: 8px 16px;
   }
 
   .stage--step .stage-box {
@@ -303,7 +303,7 @@ const {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
 
   .shot img {
@@ -320,7 +320,7 @@ const {
   }
 
   .problem-text {
-    font-size: clamp(20px, 2.6vw, 24px);
+    font-size: var(--fs-l);
     line-height: 1.5;
   }
 
@@ -328,7 +328,7 @@ const {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 12px;
+    gap: 8px 16px;
     font-weight: 600;
   }
 </style>
