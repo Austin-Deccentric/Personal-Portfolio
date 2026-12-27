@@ -99,8 +99,7 @@ h3 {
   line-height: 1.1;
 }
 
-h1,
-.big {
+h1 {
   font-size: var(--fs-l);
 }
 
@@ -113,8 +112,7 @@ h3 {
 }
 
 @media (min-width: 980px) {
-  h1,
-  .big {
+  h1 {
     font-size: var(--fs-xl);
   }
 }
@@ -332,13 +330,6 @@ main {
   min-height: 44px;
 }
 
-.sticker {
-  display: inline-block;
-  font-size: var(--fs-s);
-  font-weight: 600;
-  color: var(--muted);
-}
-
 /* ── buttons ──────────────────────────────────────────── */
 
 .actions {
@@ -380,17 +371,6 @@ main {
   background: var(--blue-hover);
   border-color: var(--blue-hover);
   color: var(--on-blue);
-}
-
-.btn-link {
-  border-color: transparent;
-  padding: 0 8px;
-}
-
-.btn-link:hover {
-  background: transparent;
-  color: var(--blue-hover);
-  text-decoration: underline;
 }
 
 /* ── pills and tags ───────────────────────────────────── */
@@ -742,4 +722,15 @@ main {
   left: 0;
   right: 0;
   z-index: 20;
+}
+
+/* Phones: nothing should widen the page sideways. */
+body {
+  overflow-x: clip;
+}
+
+/* Focus rings stay visible on the dark hero and products band. */
+.vh :focus-visible,
+.pl :focus-visible {
+  outline-color: #fff;
 }

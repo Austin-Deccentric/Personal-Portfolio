@@ -101,6 +101,10 @@
     font-size: var(--fs-s);
     cursor: pointer;
   }
+  .vh-pause[aria-pressed='true'] {
+    background: #fff;
+    color: var(--deep);
+  }
   @media (max-width: 639.98px) {
     .vh-copy { bottom: 88px; }
     .vh-pause { right: 16px; bottom: 16px; }
@@ -121,7 +125,6 @@
     btn.addEventListener('click', () => {
       userPaused = !userPaused;
       btn.setAttribute('aria-pressed', String(userPaused));
-      btn.textContent = userPaused ? 'Play motion' : 'Pause motion';
       sync();
     });
     new IntersectionObserver(([e]) => { offScreen = !e.isIntersecting; sync(); }).observe(hero);

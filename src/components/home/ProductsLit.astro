@@ -7,10 +7,12 @@ const products = [
     status: 'Live',
     role: 'Co-founder, lead engineer',
     img: '/projects/kekevest/home.jpg',
+    img720: '/projects/kekevest/home-720.jpg',
     w: 1440,
     h: 813,
     alt: 'KekeVest home page',
     link: { href: 'https://app.kekevest.com/', label: 'app.kekevest.com' },
+    more: null,
   },
   {
     name: 'VoiceDesk',
@@ -18,10 +20,12 @@ const products = [
     status: 'Live demo',
     role: 'Built alone',
     img: '/projects/voicedesk/inbox.jpg',
+    img720: '/projects/voicedesk/inbox-720.jpg',
     w: 1389,
     h: 573,
     alt: 'VoiceDesk inbox of customer voice notes',
-    link: { href: '/projects/voicedesk', label: 'How it works' },
+    link: { href: 'https://voice-desk-two.vercel.app', label: 'Try the demo' },
+    more: { href: '/projects/voicedesk', label: 'How it works' },
   },
 ];
 ---
@@ -35,7 +39,16 @@ const products = [
           <div class="pl-lamp" aria-hidden="true" />
           <div class="pl-laptop">
             <div class="pl-screen">
-              <img src={p.img} width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" />
+              <img
+                src={p.img}
+                srcset={`${p.img720} 720w, ${p.img} ${p.w}w`}
+                sizes="(max-width: 767px) 100vw, 688px"
+                width={p.w}
+                height={p.h}
+                alt={p.alt}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="pl-base" aria-hidden="true" />
             <div class="pl-floor" aria-hidden="true" />
@@ -45,7 +58,8 @@ const products = [
           <p class="pl-spec">
             <span class="pl-status">{p.status}</span>
             <span>{p.role}</span>
-            <a href={p.link.href} rel={p.link.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{p.link.label}</a>
+            <a href={p.link.href} rel="noopener noreferrer">{p.link.label}</a>
+            {p.more && <a href={p.more.href}>{p.more.label}</a>}
           </p>
         </article>
       ))
@@ -57,9 +71,9 @@ const products = [
 <style is:global>
   .pl {
     /* The band at the top carries the hero's teal down into the dark. */
-    background: linear-gradient(180deg, #0a333d 0, #0b1214 128px);
+    background: linear-gradient(180deg, #0a333d 0, #0b1214 96px);
     color: #fff;
-    padding: 128px 0 96px;
+    padding: 64px 0 96px;
     text-align: center;
     overflow-x: clip;
   }
@@ -72,7 +86,7 @@ const products = [
   }
   .pl-item {
     position: relative;
-    padding: 64px 0 96px;
+    padding: 64px 0 64px;
   }
   .pl-lamp {
     position: absolute;
@@ -81,7 +95,7 @@ const products = [
     width: min(900px, 100%);
     height: 640px;
     transform: translateX(-50%);
-    background: radial-gradient(ellipse 50% 60% at 50% 30%, rgba(233, 162, 59, 0.35), rgba(15, 69, 82, 0.2) 45%, transparent 70%);
+    background: radial-gradient(ellipse 50% 60% at 50% 30%, rgba(233, 162, 59, 0.5), rgba(233, 162, 59, 0.12) 45%, transparent 70%);
     pointer-events: none;
   }
   .pl-laptop {
@@ -166,7 +180,6 @@ const products = [
 </style>
 
 <script>
-  document.documentElement.classList.add('js');
   const items = document.querySelectorAll<HTMLElement>('[data-up]');
   const io = new IntersectionObserver(
     (entries) => entries.forEach((e) => {
