@@ -32,7 +32,7 @@ const products = [
 
 <section class="pl" id="work" aria-labelledby="work-title">
   <div class="container">
-    <h2 id="work-title" class="pl-label">Work</h2>
+    <h2 id="work-title" class="pl-label">Live apps</h2>
     {
       products.map((p) => (
         <article class="pl-item" data-up>
@@ -77,12 +77,14 @@ const products = [
     text-align: center;
     overflow-x: clip;
   }
+  /* Named after the hero button that leads here, so the click lands where it said. */
   .pl-label {
     margin: 0;
-    font-family: var(--sans);
-    font-size: var(--fs-s);
-    font-weight: 600;
-    color: var(--accent);
+    font-family: var(--serif);
+    font-size: var(--fs-l);
+    font-weight: 400;
+    line-height: 1.1;
+    color: #fff;
   }
   .pl-item {
     position: relative;
