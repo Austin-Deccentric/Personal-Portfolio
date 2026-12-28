@@ -106,7 +106,10 @@ const products = [
     width: min(900px, 100%);
     height: 640px;
     transform: translateX(-50%);
-    background: radial-gradient(ellipse 50% 50% at 50% 45%, rgba(233, 162, 59, 0.5), rgba(233, 162, 59, 0.12) 45%, transparent 70%);
+    background: radial-gradient(ellipse 50% 60% at 50% 30%, rgba(233, 162, 59, 0.5), rgba(233, 162, 59, 0.12) 45%, transparent 70%);
+    /* Fade the top edge so the light has no hard line where the box starts. */
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px);
+    mask-image: linear-gradient(180deg, transparent 0, #000 160px);
     pointer-events: none;
   }
   .pl-laptop {
