@@ -895,3 +895,8 @@ p {
     padding: 24px 0;
   }
 }
+
+/* After a valley strip the page's own section sets the gap, so main adds none. */
+.top:has(.vs) + main {
+  padding-top: 0;
+}
