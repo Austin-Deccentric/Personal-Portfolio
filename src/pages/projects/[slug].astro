@@ -54,10 +54,6 @@ const {
     </nav>
 
     <div class="case-head">
-      <p class="case-meta">
-        <span class="label">{year}</span>
-        <span class={`pill pill--${status}`}>{statusInfo[status].label}</span>
-      </p>
       <h1>{title}</h1>
       <p class="case-tagline">{tagline}</p>
       <p class="case-desc">{description}</p>
@@ -66,7 +62,7 @@ const {
         {docs && <a href={docs} class="btn" rel="noopener noreferrer">Read API docs</a>}
         {repo && <a href={repo} class="btn" rel="noopener noreferrer">View source</a>}
       </div>
-      <p class="role"><span class="label">Role</span> {role}</p>
+      <p class="role muted">{role}, {year}</p>
     </div>
   </Masthead>
 

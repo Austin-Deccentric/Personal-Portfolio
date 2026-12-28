@@ -1,8 +1,8 @@
 {
   "title": "VoiceDesk",
-  "tagline": "Voice-note inbox with AI agent assist",
+  "tagline": "Customer voice notes, written out and translated",
   "pitch": "Voice notes in Pidgin, Yorùbá, Igbo and Hausa, transcribed, translated and answered, with a human approving every reply.",
-  "description": "A full-stack voice-note inbox for small Nigerian businesses. Customer voice notes in Pidgin, Yorùbá, Igbo, Hausa or English are transcribed, translated, tagged by intent, and answered with a draft grounded in the business's own approved answers. A human approves every reply before it is sent.",
+  "description": "A fullstack inbox for small shops. Customers send voice notes in Pidgin, Yorùbá, Igbo, Hausa or English, and the shop sees each one written out, translated and sorted by what the customer wants, with a suggested reply from the shop's own answers.",
   "role": "Designer and engineer, end to end",
   "category": "AI",
   "year": "2026",
@@ -60,10 +60,10 @@
     "Covered cross-boundary flows (browser → Next.js server → API) with Playwright rather than mocking them"
   ],
   "next": [
-    "Run the WER research spike on consented local audio and replace vendor figures",
-    "WhatsApp for many businesses via Embedded Signup",
-    "Spoken replies in the customer's language (TTS)",
-    "Usage-based billing by minutes processed and agent seats"
+    "Measure transcription accuracy on real local recordings, with consent",
+    "Let many businesses connect their own WhatsApp numbers",
+    "Spoken replies in the customer's language",
+    "Billing by minutes processed and team seats"
   ],
   "pipeline": [
     {
@@ -97,9 +97,21 @@
   ],
   "pipelineNote": "Each step is keyed by (message_id, step). A failed step retries from where it stopped, so finished steps are never re-called or re-billed. Sending without an approval returns 409.",
   "screenshots": [
-    { "src": "/projects/voicedesk/inbox.png", "alt": "VoiceDesk inbox listing customer voice notes with language, intent and status tags", "caption": "The inbox, with each note's language, intent and status." },
-    { "src": "/projects/voicedesk/note.png", "alt": "A Yorùbá voice note with its transcript, English translation and finished pipeline steps", "caption": "One note: the Yorùbá transcript beside its English translation." },
-    { "src": "/projects/voicedesk/draft.png", "alt": "A Pidgin voice note with its English translation, a drafted reply from an approved answer and an Approve button", "caption": "A Pidgin order, the drafted reply and its source answer. Nothing is sent until someone approves." }
+    {
+      "src": "/projects/voicedesk/inbox.png",
+      "alt": "VoiceDesk inbox listing customer voice notes with language, intent and status tags",
+      "caption": "The inbox, with each note's language, intent and status."
+    },
+    {
+      "src": "/projects/voicedesk/note.png",
+      "alt": "A Yorùbá voice note with its transcript, English translation and finished pipeline steps",
+      "caption": "One note: the Yorùbá transcript beside its English translation."
+    },
+    {
+      "src": "/projects/voicedesk/draft.png",
+      "alt": "A Pidgin voice note with its English translation, a drafted reply from an approved answer and an Approve button",
+      "caption": "A Pidgin order, the drafted reply and its source answer. Nothing is sent until someone approves."
+    }
   ],
   "story": [
     {
