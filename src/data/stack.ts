@@ -1,4 +1,4 @@
-// Single source for the stack lists on the home and stack pages.
+// Single source for the stack page. Screens first: Austin works across the whole app.
 export interface StackGroup {
   name: string;
   desc: string;
@@ -7,33 +7,33 @@ export interface StackGroup {
 
 export const stackGroups: StackGroup[] = [
   {
-    name: 'Frontend',
-    desc: 'Interfaces, client state and the browser',
-    items: ['TypeScript', 'React 19', 'Next.js', 'Tailwind CSS', 'shadcn/ui', 'Astro'],
+    name: 'Screens',
+    desc: 'What people see and click.',
+    items: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'shadcn/ui', 'Astro'],
   },
   {
-    name: 'Backend',
-    desc: 'APIs, data modelling and business logic',
-    items: ['Python', 'FastAPI', 'SQLModel', 'SQLAlchemy 2', 'Pydantic', 'PostgreSQL', 'Redis', 'Alembic', 'SlowAPI', 'APScheduler'],
+    name: 'Server and data',
+    desc: 'The API and where the data lives.',
+    items: ['Python', 'FastAPI', 'SQLModel', 'SQLAlchemy', 'Pydantic', 'PostgreSQL', 'Redis', 'Alembic'],
   },
   {
-    name: 'Infra',
-    desc: 'Deployment, containers and tooling',
-    items: ['Docker', 'Docker Compose', 'Linux', 'Bash', 'Git', 'Render', 'Vercel', 'Netlify', 'Neon', 'uv', 'Bun'],
+    name: 'Shipping',
+    desc: 'Getting it online and keeping it there.',
+    items: ['Docker', 'Linux', 'Git', 'Render', 'Vercel', 'Netlify', 'Neon'],
   },
   {
-    name: 'Testing',
-    desc: 'Catching bugs before users do',
-    items: ['pytest', 'Playwright', 'axe-core', 'Ruff', 'basedpyright', 'ESLint'],
+    name: 'Checking it works',
+    desc: 'Tests and checks that run before anything goes live.',
+    items: ['pytest', 'Playwright', 'axe-core', 'Ruff', 'ESLint'],
   },
   {
     name: 'AI',
-    desc: 'Shipped in VoiceDesk',
-    items: ['LLM integration (OpenAI-compatible)', 'Speech-to-text (ElevenLabs Scribe v2)', 'Provider-agnostic adapters', 'Knowledge-base-grounded drafting', 'Human approval gate'],
+    desc: 'Used in VoiceDesk.',
+    items: ['Language model APIs', 'Speech-to-text', 'Swappable model providers'],
   },
   {
-    name: 'Learning',
-    desc: "Where I'm growing next",
-    items: ['Data pipelines', 'Cloud infra', 'Agentic AI'],
+    name: 'Learning next',
+    desc: '',
+    items: ['Agentic AI', 'Cloud infrastructure', 'Data pipelines'],
   },
 ];

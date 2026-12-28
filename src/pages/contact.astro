@@ -1,66 +1,68 @@
 ---
 import Base from '../layouts/Base.astro';
-import Masthead from '../components/Masthead.astro';
+import ValleyStrip from '../components/ValleyStrip.astro';
 
-const channels = [
-  {
-    name: 'Email',
-    value: 'chukwuaugust0@gmail.com',
-    href: 'mailto:chukwuaugust0@gmail.com',
-    note: 'Best for job offers and longer messages.',
-  },
-  {
-    name: 'LinkedIn',
-    value: 'linkedin.com/in/augustinechukwu',
-    href: 'https://www.linkedin.com/in/augustinechukwu/',
-    note: 'Professional profile, experience and recommendations.',
-  },
-  {
-    name: 'GitHub',
-    value: 'github.com/Austin-Deccentric',
-    href: 'https://github.com/Austin-Deccentric',
-    note: 'Code, case-study repos and open source work.',
-  },
+const email = 'chukwuaugust0@gmail.com';
+const others = [
+  { name: 'LinkedIn', value: 'linkedin.com/in/augustinechukwu', href: 'https://www.linkedin.com/in/augustinechukwu/' },
+  { name: 'GitHub', value: 'github.com/Austin-Deccentric', href: 'https://github.com/Austin-Deccentric' },
 ];
 ---
 
-<Base title="Contact | Augustine Chukwu">
-  <Masthead slot="masthead">
-    <h1>Let's talk</h1>
-    <p class="lede">
-      I'm open to remote fullstack and AI engineering roles. Email is the fastest way to reach me.
-    </p>
-    <div class="actions">
-      <a href="mailto:chukwuaugust0@gmail.com" class="btn btn-primary">Write to me</a>
-    </div>
-  </Masthead>
+<Base title="Contact | Augustine Chukwu" overlayHeader>
+  <ValleyStrip slot="masthead">
+    <h1>Write to me</h1>
+    <p class="lede">Email reaches me fastest. I'm on UTC+1.</p>
+  </ValleyStrip>
 
-  <div class="cards container">
-    {
-      channels.map((c) => (
-        <section class="card">
-          <h2 class="channel-title">{c.name}</h2>
-          <a
-            href={c.href}
-            class="hit channel-value"
-            rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-          >
-            {c.value}
-          </a>
-          <p class="muted">{c.note}</p>
-        </section>
-      ))
-    }
-  </div>
+  <section class="contact container">
+    <a class="contact-email" href={`mailto:${email}`}>{email}</a>
+    <p class="contact-note muted">Tell me about the team and what you're building. Job offers and longer messages are best here.</p>
+    <ul class="rows" aria-label="Other places to find me">
+      {
+        others.map((o) => (
+          <li class="rows-item">
+            <h2 class="rows-title">{o.name}</h2>
+            <p>
+              <a href={o.href} rel="noopener noreferrer">{o.value}</a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </Base>
 
 <style>
-  .channel-title {
-    font-size: var(--fs-l);
+  .contact {
+    padding-top: 96px;
+    padding-bottom: 96px;
   }
 
-  .channel-value {
-    font-weight: 600;
+  /* The one big thing on the page: the address itself. */
+  .contact-email {
+    display: inline-block;
+    font-family: var(--serif);
+    font-size: var(--fs-xl);
+    line-height: 1.1;
+    color: var(--blue);
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
     overflow-wrap: anywhere;
+  }
+
+  .contact-email:hover {
+    border-bottom-color: var(--blue);
+  }
+
+  .contact-note {
+    margin: 24px 0 64px;
+    max-width: 560px;
+  }
+
+  @media (max-width: 639.98px) {
+    .contact-email {
+      font-size: var(--fs-l);
+    }
   }
 </style>

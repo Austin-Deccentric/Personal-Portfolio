@@ -1,17 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
-import Masthead from '../components/Masthead.astro';
+import ValleyStrip from '../components/ValleyStrip.astro';
 ---
 
-<Base title="Page not found | Augustine Chukwu">
-  <Masthead slot="masthead">
+<Base title="Page not found | Augustine Chukwu" overlayHeader>
+  <ValleyStrip slot="masthead">
     <h1>This page doesn't exist</h1>
     <p class="lede">It may have moved, or the link has a typo. Pick somewhere to go:</p>
     <div class="actions">
-      <a href="/" class="btn btn-primary">Go home</a>
+      <a href="/" class="btn btn-accent">Go home</a>
       <a href="/projects" class="btn">Browse projects</a>
-      <a href="/contact" class="btn">Contact me</a>
+      <a href="/contact" class="btn">Write to me</a>
     </div>
-  </Masthead>
+  </ValleyStrip>
 </Base>
 
