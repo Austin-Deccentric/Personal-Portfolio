@@ -3,6 +3,13 @@ import Base from '../layouts/Base.astro';
 import ValleyHero from '../components/hero/ValleyHero.astro';
 import ProductsLit from '../components/home/ProductsLit.astro';
 import Section from '../components/Section.astro';
+
+const jobs = [
+  { where: 'KekeVest', what: 'Co-founder and engineering lead', when: '2026 to now' },
+  { where: 'Chukson Pharmacy', what: 'Lead data analyst', when: '2024 to 2026' },
+  { where: 'Fermond Nigeria', what: 'Data analyst', when: '2023' },
+  { where: 'Juvenix', what: 'Data science intern', when: '2021 to 2022' },
+];
 ---
 
 <Base title="Augustine (Austin) Chukwu, fullstack engineer" overlayHeader>
@@ -32,8 +39,20 @@ import Section from '../components/Section.astro';
         <p>
           I want a team that ships often and is honest about what broke. I'm on UTC+1, which overlaps the European day and New York mornings.
         </p>
+        <ul class="jobs" aria-label="Where I've worked">
+          {
+            jobs.map((j) => (
+              <li>
+                <span class="jobs-where">{j.where}</span>
+                <span class="jobs-what">{j.what}</span>
+                <span class="jobs-when muted">{j.when}</span>
+              </li>
+            ))
+          }
+        </ul>
         <div class="actions">
-          <a href="mailto:chukwuaugust0@gmail.com" class="btn btn-primary">Write to me</a>
+          <a href="/contact" class="btn btn-primary">Write to me</a>
+          <a href="/Augustine-Chukwu-CV.pdf" class="btn">Download my CV</a>
         </div>
       </div>
     </div>
@@ -66,6 +85,33 @@ import Section from '../components/Section.astro';
 
   .about-text .actions {
     margin-top: 16px;
+  }
+
+  /* Work history: one line per job, so a recruiter sees the path at a glance. */
+  .jobs {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+  .jobs li {
+    display: grid;
+    grid-template-columns: 160px 1fr auto;
+    gap: 4px 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .jobs-where {
+    font-weight: 600;
+  }
+  @media (max-width: 767.98px) {
+    .jobs li {
+      grid-template-columns: 1fr auto;
+    }
+    .jobs-what {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
   }
 
   @media (max-width: 767.98px) {

@@ -6,6 +6,7 @@ const email = 'chukwuaugust0@gmail.com';
 const others = [
   { name: 'LinkedIn', value: 'linkedin.com/in/augustinechukwu', href: 'https://www.linkedin.com/in/augustinechukwu/' },
   { name: 'GitHub', value: 'github.com/Austin-Deccentric', href: 'https://github.com/Austin-Deccentric' },
+  { name: 'CV', value: 'Download my CV (PDF)', href: '/Augustine-Chukwu-CV.pdf' },
 ];
 ---
 
@@ -24,7 +25,7 @@ const others = [
           <li class="rows-item">
             <h2 class="rows-title">{o.name}</h2>
             <p>
-              <a href={o.href} rel="noopener noreferrer">{o.value}</a>
+              <a href={o.href} rel={o.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{o.value}</a>
             </p>
           </li>
         ))
