@@ -7,10 +7,15 @@ import { statusInfo } from '../../data/status';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-  return projects.map((project, i) => ({
-    params: { slug: project.id },
-    props: { project, next: projects[(i + 1) % projects.length] },
-  }));
+  // "Next project" only walks the projects the Projects page lists.
+  const listed = projects.filter((p) => p.data.status === 'shipped' && p.id !== 'naijastay');
+  return projects.map((project) => {
+    const at = listed.findIndex((p) => p.id === project.id);
+    return {
+      params: { slug: project.id },
+      props: { project, next: listed[(at + 1) % listed.length] },
+    };
+  });
 }
 
 const { project, next: nextProject } = Astro.props;
@@ -57,7 +62,7 @@ const {
       <p class="case-tagline">{tagline}</p>
       <p class="case-desc">{description}</p>
       <div class="actions">
-        {live && <a href={live} class="btn btn-primary" rel="noopener noreferrer">Open the live site ↗</a>}
+        {live && <a href={live} class="btn btn-primary" rel="noopener noreferrer">Open the live site</a>}
         {docs && <a href={docs} class="btn" rel="noopener noreferrer">Read API docs</a>}
         {repo && <a href={repo} class="btn" rel="noopener noreferrer">View source</a>}
       </div>
@@ -193,7 +198,7 @@ const {
     nextProject.id !== project.id && (
       <p class="next container">
         <span class="label muted">Next project</span>
-        <a class="hit" href={`/projects/${nextProject.id}`}>{nextProject.data.title} →</a>
+        <a class="hit" href={`/projects/${nextProject.id}`}>{nextProject.data.title}</a>
       </p>
     )
   }

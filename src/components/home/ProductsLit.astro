@@ -41,7 +41,7 @@ const products = [
     <h2 id="work-title" class="pl-label">Live apps</h2>
     {
       products.map((p) => (
-        <article class="pl-item" data-up>
+        <article class="pl-item">
           <div class="pl-lamp" aria-hidden="true" />
           <div class="pl-laptop">
             <div class="pl-screen">
@@ -168,14 +168,6 @@ const products = [
   .pl-more {
     margin: 0;
   }
-  /* Fade up on scroll, only once the script has run, so nothing stays hidden without it. */
-  .js .pl-item[data-up] {
-    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s ease;
-  }
-  .js .pl-item[data-up]:not(.is-in) {
-    opacity: 0;
-    transform: translateY(24px);
-  }
   @media (max-width: 639.98px) {
     .pl {
       padding: 96px 0 64px;
@@ -184,25 +176,5 @@ const products = [
       padding: 32px 0 64px;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .js .pl-item[data-up] {
-      transition: none;
-      opacity: 1;
-      transform: none;
-    }
-  }
 </style>
 
-<script>
-  const items = document.querySelectorAll<HTMLElement>('[data-up]');
-  const io = new IntersectionObserver(
-    (entries) => entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-in');
-        io.unobserve(e.target);
-      }
-    }),
-    { threshold: 0.15 },
-  );
-  items.forEach((el) => io.observe(el));
-</script>
