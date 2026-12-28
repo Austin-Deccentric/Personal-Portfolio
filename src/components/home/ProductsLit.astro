@@ -1,4 +1,10 @@
 ---
+interface Props {
+  /** On the projects page the strip above already opens the page, and the link would point to itself. */
+  inPage?: boolean;
+}
+const { inPage = false } = Astro.props;
+
 // Products shown like objects: each screen sits on a simple laptop, lit from above on dark.
 const products = [
   {
@@ -30,7 +36,7 @@ const products = [
 ];
 ---
 
-<section class="pl" id="work" aria-labelledby="work-title">
+<section class:list={["pl", { "pl--page": inPage }]} id="work" aria-labelledby="work-title">
   <div class="container">
     <h2 id="work-title" class="pl-label">Live apps</h2>
     {
@@ -64,7 +70,7 @@ const products = [
         </article>
       ))
     }
-    <p class="pl-more"><a href="/projects">See all projects</a></p>
+    {!inPage && <p class="pl-more"><a href="/projects">See all projects</a></p>}
   </div>
 </section>
 
@@ -76,6 +82,9 @@ const products = [
     padding: 64px 0 96px;
     text-align: center;
     overflow-x: clip;
+  }
+  .pl.pl--page {
+    background: #0b1214;
   }
   .night .pl {
     background: linear-gradient(180deg, #04141a 0, #0b1214 96px);

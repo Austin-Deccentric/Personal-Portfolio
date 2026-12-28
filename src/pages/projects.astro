@@ -7,6 +7,11 @@ import { getCollection } from 'astro:content';
 // The two live apps are lit at the top. Below them, the smaller shipped builds as plain rows.
 // Practice exercises and NaijaStay stay off this list.
 const hidden = new Set(['voicedesk', 'naijastay']);
+// Plain one-liners for people who don't write backends.
+const plain: Record<string, string> = {
+  'book-store': 'An online book shop: authors, books and sign-in, packaged to deploy in one step.',
+  'kitchen-service': 'Ordering for a restaurant with three branches, each with its own menu and prices.',
+};
 const smaller = (await getCollection('projects'))
   .filter((p) => p.data.status === 'shipped' && !hidden.has(p.id))
   .sort((a, b) => a.data.order - b.data.order);
@@ -18,7 +23,7 @@ const smaller = (await getCollection('projects'))
     <p class="lede">Two live products people use, and smaller builds where I tried things out first.</p>
   </ValleyStrip>
 
-  <ProductsLit />
+  <ProductsLit inPage />
 
   <section class="smaller container" aria-labelledby="smaller-title">
     <h2 id="smaller-title" class="smaller-title">Smaller builds</h2>
@@ -29,7 +34,7 @@ const smaller = (await getCollection('projects'))
           <li class="rows-item">
             <h3 class="rows-title">{p.data.title}</h3>
             <div>
-              <p>{p.data.pitch ?? p.data.description}</p>
+              <p>{plain[p.id] ?? p.data.pitch ?? p.data.description}</p>
               <p class="smaller-stack muted">{p.data.stack.slice(0, 3).join(', ')}</p>
               <p class="smaller-links">
                 <a href={`/projects/${p.id}`}>How it works</a>
@@ -48,6 +53,12 @@ const smaller = (await getCollection('projects'))
 </Base>
 
 <style>
+  /* The products section follows the strip directly; main's usual top gap would split them. */
+  :global(main:has(.pl--page)) {
+    padding-top: 0;
+    gap: 0;
+  }
+
   .smaller {
     padding-top: 96px;
     padding-bottom: 96px;
