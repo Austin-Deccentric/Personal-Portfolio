@@ -518,6 +518,10 @@ main {
   color: var(--on-blue);
 }
 
+.nav-menu-cta {
+  display: none !important;
+}
+
 .site-footer {
   margin-top: 0;
   background: var(--bg);
@@ -668,9 +672,23 @@ main {
     display: inline;
   }
 
+  /* The filled "Say hello" block fought the round menu button and repeated the hero's
+     Email button, so on phones it moves into the menu as its last, filled row. */
   .nav .nav-cta {
-    padding: 0 16px;
-    white-space: nowrap;
+    display: none;
+  }
+
+  .nav-links .nav-menu-cta {
+    margin-top: 8px;
+    justify-content: center;
+    background: var(--blue);
+    color: var(--on-blue);
+  }
+
+  .nav-links .nav-menu-cta:hover,
+  .nav-links .nav-menu-cta[aria-current='page'] {
+    background: var(--blue-hover);
+    color: var(--on-blue);
   }
 
   .nav-links {
@@ -689,6 +707,10 @@ main {
 
   .nav.is-open .nav-links {
     display: flex;
+  }
+
+  .nav-links .nav-menu-cta {
+    display: inline-flex !important;
   }
 
   .nav-links a {
