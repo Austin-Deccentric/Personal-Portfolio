@@ -50,7 +50,16 @@ const nav = [
     <meta name="twitter:description" content={description} />
     {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
 
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      // Set before first paint so night pages never flash the day colours.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        if (saved === 'night' || (saved === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) d.classList.add('night');
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -86,6 +95,10 @@ const nav = [
             }
             <a class="nav-menu-cta" href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Say hello</a>
           </div>
+          <button class="night-toggle" type="button" aria-pressed="false" data-night-toggle>
+            <span class="sr-only">Night mode</span>
+            <span class="night-track" aria-hidden="true"><span class="night-knob"></span></span>
+          </button>
           <a class="nav-cta" href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Say hello</a>
           <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
             <span class="sr-only">Menu</span>
@@ -121,6 +134,19 @@ const nav = [
     <script>
       // Phone menu: toggle, close on link tap, Escape or a tap outside.
       const nav = document.querySelector<HTMLElement>('[data-nav]');
+      const night = document.querySelector<HTMLButtonElement>('[data-night-toggle]');
+      if (night) {
+        const root = document.documentElement;
+        const sync = () => night.setAttribute('aria-pressed', String(root.classList.contains('night')));
+        sync();
+        night.addEventListener('click', () => {
+          root.classList.toggle('night');
+          try {
+            localStorage.setItem('theme', root.classList.contains('night') ? 'night' : 'day');
+          } catch (e) {}
+          sync();
+        });
+      }
       const toggle = nav?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
       const menu = nav?.querySelector<HTMLElement>('[data-nav-menu]');
       if (nav && toggle && menu) {

@@ -46,6 +46,103 @@
   color-scheme: light;
 }
 
+/* Night: the same palette after dark. Teal-black pages, cream headings, amber stays amber. */
+:root.night {
+  --bg: #08181c;
+  --surface: #0f2328;
+  --border: #21363b;
+  --text: #e6eeee;
+  --muted: #a3b9bc;
+  --blue: #f6e2b8;
+  --blue-hover: #fff6e0;
+  --deep: #04141a;
+  --link: #8fd0d4;
+  --on-blue: #0a333d;
+  --accent-tint: #16292d;
+  --slate-bg: #132a2f;
+  --green-bg: #12302a;
+  --green: #8fd6bd;
+  --amber-bg: #3a2a10;
+  --amber: #f6c56b;
+
+  color-scheme: dark;
+}
+
+body {
+  transition: background-color 1.2s ease, color 1.2s ease;
+}
+
+/* Sun and moon switch: the knob slides and a shadow bites it into a crescent. */
+.night-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.night-track {
+  position: relative;
+  width: 56px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(10, 51, 61, 0.35);
+  background: rgba(10, 51, 61, 0.15);
+  transition: background 1.2s ease, border-color 1.2s ease;
+}
+
+.night-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff6e0;
+  box-shadow: 0 0 10px #f6c56b;
+  overflow: hidden;
+  transition: left 0.8s cubic-bezier(0.6, -0.3, 0.3, 1.3), box-shadow 0.8s ease;
+}
+
+.night-knob::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 26px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #123f48;
+  transition: left 0.8s cubic-bezier(0.6, -0.3, 0.3, 1.3) 0.1s;
+}
+
+.night .night-track {
+  background: rgba(246, 226, 184, 0.12);
+  border-color: rgba(246, 226, 184, 0.45);
+}
+
+.night .night-knob {
+  left: 29px;
+  box-shadow: 0 0 8px rgba(246, 226, 184, 0.6);
+}
+
+.night .night-knob::after {
+  left: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .night-track,
+  .night-knob,
+  .night-knob::after {
+    transition: none;
+  }
+}
+
 *,
 *::before,
 *::after {
