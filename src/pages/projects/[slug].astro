@@ -189,7 +189,7 @@ const srcset = (shot: { src: string; w?: number }) => `${shot.src.replace(/\.jpg
 
   /* The first screen gets the lamp; the others sit side by side under it. */
   .case-shots {
-    padding: 0 0 96px;
+    padding: 0 0 32px;
   }
   .case-shots figure {
     margin: 0;
@@ -233,7 +233,8 @@ const srcset = (shot: { src: string; w?: number }) => `${shot.src.replace(/\.jpg
   .case-list,
   .case-steps {
     margin: 0;
-    padding-left: 24px;
+    padding: 0;
+    list-style-position: inside;
     display: flex;
     flex-direction: column;
     gap: 8px;
