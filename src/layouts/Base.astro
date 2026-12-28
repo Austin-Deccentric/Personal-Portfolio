@@ -84,7 +84,7 @@ const nav = [
           <span class="wordmark-text">Augustine Chukwu</span>
         </a>
         <nav class="nav" aria-label="Primary" data-nav>
-          <!-- Phones: Work / About / Stack and "Say hello" fold into this menu, so the bar holds only the logo and one round button. -->
+          <!-- Phones: Work / About / Stack and "Write to me" fold into this menu, so the bar holds only the logo and one round button. -->
           <div class="nav-links" id="nav-menu" data-nav-menu>
             {
               nav.map((item) => (
@@ -93,13 +93,13 @@ const nav = [
                 </a>
               ))
             }
-            <a class="nav-menu-cta" href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Say hello</a>
+            <a class="nav-menu-cta" href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Write to me</a>
           </div>
           <button class="night-toggle" type="button" aria-pressed="false" data-night-toggle>
             <span class="sr-only">Night mode</span>
             <span class="night-track" aria-hidden="true"><span class="night-knob"></span></span>
           </button>
-          <a class="nav-cta" href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Say hello</a>
+          <a class="nav-cta" href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Write to me</a>
           <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
             <span class="sr-only">Menu</span>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">

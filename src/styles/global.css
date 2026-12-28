@@ -90,7 +90,7 @@ body {
   width: 56px;
   height: 30px;
   border-radius: 999px;
-  border: 1px solid rgba(10, 51, 61, 0.35);
+  border: 1px solid rgba(10, 51, 61, 0.7);
   background: rgba(10, 51, 61, 0.15);
   transition: background 1.2s ease, border-color 1.2s ease;
 }
@@ -769,7 +769,7 @@ main {
     display: inline;
   }
 
-  /* The filled "Say hello" block fought the round menu button and repeated the hero's
+  /* The filled header button fought the round menu button and repeated the hero's
      Email button, so on phones it moves into the menu as its last, filled row. */
   .nav .nav-cta {
     display: none;

@@ -114,7 +114,7 @@
   .vh-fade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(10, 51, 61, 0) 45%, rgba(10, 51, 61, 0.6) 58%, rgba(10, 51, 61, 0.92) 100%);
+    background: linear-gradient(180deg, rgba(10, 51, 61, 0) 45%, rgba(10, 51, 61, 0.6) 58%, rgba(10, 51, 61, 0.92) 90%, #0a333d 100%);
   }
   .vh-copy { position: absolute; left: 0; right: 0; bottom: 96px; }
   .vh-eyebrow { margin: 0 0 16px; font-size: var(--fs-s); font-weight: 600; color: #fff; }
@@ -145,8 +145,10 @@
     color: var(--deep);
   }
   @media (max-width: 639.98px) {
-    .vh-copy { bottom: 88px; }
-    .vh-pause { right: 16px; bottom: 16px; }
+    /* Shorter on phones so the top of the apps shows on the first screen. */
+    .vh { --vh-h: min(86svh, 720px); }
+    .vh-copy { bottom: 72px; }
+    .vh-pause { right: 16px; bottom: 16px; min-height: 36px; padding: 0 12px; }
   }
 
   /* Night: the sun sets, the moon rises, the far city lights up and a campfire starts. */
@@ -158,7 +160,7 @@
   .vh-moon { transform: translate(1010px, 420px); transition: transform 1.8s cubic-bezier(.2, .7, .3, 1) .5s, opacity 1.2s ease .5s; }
   .vh-layer path { transition: fill 1.6s ease; }
   .vh-fade { transition: opacity 1.6s ease; }
-  .vh-fade-n { background: linear-gradient(90deg, rgba(4, 20, 26, .85) 0%, rgba(4, 20, 26, .35) 55%, rgba(4, 20, 26, 0) 75%), linear-gradient(180deg, rgba(4, 20, 26, 0) 55%, rgba(4, 20, 26, .9) 100%); }
+  .vh-fade-n { background: linear-gradient(90deg, rgba(4, 20, 26, .85) 0%, rgba(4, 20, 26, .35) 55%, rgba(4, 20, 26, 0) 75%), linear-gradient(180deg, rgba(4, 20, 26, 0) 55%, rgba(4, 20, 26, .9) 90%, #04141a 100%); }
   .vh-city-b { fill: #0f3038; }
   .vh-win { fill: #e9a23b; animation: vh-tw 4.5s ease-in-out infinite alternate; }
   .vh-star { fill: #f6e2b8; animation: vh-tw 3s ease-in-out infinite alternate; }

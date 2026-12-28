@@ -40,9 +40,12 @@ const others = [
   }
 
   /* The one big thing on the page: the address itself. */
+  /* Sans, not serif: in Young Serif the 0 in the address reads as an o. */
   .contact-email {
     display: inline-block;
-    font-family: var(--serif);
+    font-family: var(--sans);
+    font-weight: 500;
+    letter-spacing: -0.01em;
     font-size: var(--fs-xl);
     line-height: 1.1;
     color: var(--blue);
