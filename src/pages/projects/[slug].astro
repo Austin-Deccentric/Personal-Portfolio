@@ -1,9 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Masthead from '../../components/Masthead.astro';
-import Section from '../../components/Section.astro';
+import ValleyStrip from '../../components/ValleyStrip.astro';
 import { getCollection } from 'astro:content';
-import { statusInfo } from '../../data/status';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -43,159 +41,135 @@ const {
   story,
 } = project.data;
 
+const [first, ...rest] = screenshots;
+// Each screenshot has a 720px copy beside it, named with -720.
+const srcset = (shot: { src: string; w?: number }) => `${shot.src.replace(/\.jpg$/, '-720.jpg')} 720w, ${shot.src} ${shot.w ?? 1440}w`;
+
 ---
 
-<Base title={`${title} | Augustine Chukwu`} description={description}>
-  <Masthead slot="masthead">
+<Base title={`${title} | Augustine Chukwu`} description={description} overlayHeader>
+  <ValleyStrip slot="masthead">
     <nav aria-label="Breadcrumb" class="crumbs small">
-      <a class="hit" href="/">Home</a><span aria-hidden="true">/</span><a class="hit" href="/projects">Projects</a><span
-        aria-hidden="true">/</span
-      ><span aria-current="page">{title}</span>
+      <a class="hit" href="/projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span>
     </nav>
-
-    <div class="case-head">
-      <h1>{title}</h1>
-      <p class="case-tagline">{tagline}</p>
-      <p class="case-desc">{description}</p>
-      <div class="actions">
-        {live && <a href={live} class="btn btn-primary" rel="noopener noreferrer">Open the live site</a>}
-        {docs && <a href={docs} class="btn" rel="noopener noreferrer">Read API docs</a>}
-        {repo && <a href={repo} class="btn" rel="noopener noreferrer">View source</a>}
-      </div>
-      <p class="role muted">{role}, {year}</p>
+    <h1>{title}</h1>
+    <p class="lede">{tagline}</p>
+    <div class="actions">
+      {live && <a href={live} class="btn btn-accent" rel="noopener noreferrer">Open the live app</a>}
+      {docs && <a href={docs} class="btn" rel="noopener noreferrer">Read the API docs</a>}
+      {repo && <a href={repo} class="btn" rel="noopener noreferrer">See the code</a>}
     </div>
-  </Masthead>
+  </ValleyStrip>
 
   {
-    screenshots.length > 0 && (
-      <section class="shots container" aria-label={`${title} screenshots`}>
-        {screenshots.map((shot) => (
-          <figure class="shot">
-            <img src={shot.src} alt={shot.alt} loading="lazy" />
-            {shot.caption && <figcaption class="muted small">{shot.caption}</figcaption>}
+    first && (
+      <section class="pl case-shots" aria-label={`${title} screens`}>
+        <div class="container">
+          <figure class="pl-item">
+            <div class="pl-lamp" aria-hidden="true" />
+            <div class="pl-laptop">
+              <div class="pl-screen">
+                <img src={first.src} srcset={srcset(first)} sizes="(max-width: 767px) 100vw, 688px" width={first.w} height={first.h} alt={first.alt} decoding="async" />
+              </div>
+              <div class="pl-base" aria-hidden="true" />
+              <div class="pl-floor" aria-hidden="true" />
+            </div>
+            {first.caption && <figcaption class="pl-line">{first.caption}</figcaption>}
           </figure>
-        ))}
-      </section>
-    )
-  }
-
-  {
-    pipeline.length > 0 && (
-      <Section title="How it works" class="container">
-        <ol class="pipeline">
-          {pipeline.map((stage, i) => (
-            <li class={`stage stage--${stage.kind}`}>
-              {i > 0 && <span class="arrow" aria-hidden="true">→</span>}
-              <span class="stage-box">{stage.label}</span>
-            </li>
-          ))}
-        </ol>
-        {pipelineNote && <p class="muted small">{pipelineNote}</p>}
-      </Section>
-    )
-  }
-
-  {
-    problem && (
-      <section class="band" aria-labelledby="problem-title">
-        <div class="problem container">
-          <h2 id="problem-title">The problem</h2>
-          <p class="problem-text">{problem}</p>
+          {
+            rest.length > 0 && (
+              <div class="case-more">
+                {rest.map((shot) => (
+                  <figure>
+                    <div class="pl-screen case-screen">
+                      <img src={shot.src} srcset={srcset(shot)} sizes="(max-width: 767px) 100vw, 480px" width={shot.w} height={shot.h} alt={shot.alt} loading="lazy" decoding="async" />
+                    </div>
+                    {shot.caption && <figcaption class="pl-line">{shot.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )
+          }
         </div>
       </section>
     )
   }
 
-  {
-    story.length > 0 && (
-      <div class="story container">
-        {story.map((part) => (
-          <Section title={part.heading}>
-            <div class="prose">
+  <section class="case container" aria-label={`About ${title}`}>
+    {problem && <p class="case-problem">{problem}</p>}
+
+    <ul class="rows">
+      {
+        story.map((part) => (
+          <li class="rows-item">
+            <h2 class="rows-title">{part.heading}</h2>
+            <div class="case-text">
               {part.body.map((para) => (
                 <p>{para}</p>
               ))}
             </div>
-          </Section>
-        ))}
-      </div>
-    )
-  }
-
-  {
-    story.length === 0 && (highlights.length > 0 || decisions.length > 0) && (
-      <div class="row container">
-        {highlights.length > 0 && (
-          <Section title="Highlights" class="half card">
-            <ul class="bullets">
+          </li>
+        ))
+      }
+      {
+        story.length === 0 && highlights.length > 0 && (
+          <li class="rows-item">
+            <h2 class="rows-title">What it does</h2>
+            <ul class="case-list">
               {highlights.map((h) => (
                 <li>{h}</li>
               ))}
             </ul>
-          </Section>
-        )}
-        {decisions.length > 0 && (
-          <Section title="Decisions" class="half card">
-            <ul class="bullets bullets--decisions">
-              {decisions.map((d) => (
-                <li>{d}</li>
+          </li>
+        )
+      }
+      {
+        pipeline.length > 0 && (
+          <li class="rows-item">
+            <h2 class="rows-title">How a note moves</h2>
+            <div class="case-text">
+              <ol class="case-steps">
+                {pipeline.map((stage) => (
+                  <li>{stage.label}</li>
+                ))}
+              </ol>
+              {pipelineNote && <p class="muted">{pipelineNote}</p>}
+            </div>
+          </li>
+        )
+      }
+      {
+        next.length > 0 && (
+          <li class="rows-item">
+            <h2 class="rows-title">What I'd add next</h2>
+            <ul class="case-list">
+              {next.map((n) => (
+                <li>{n}</li>
               ))}
             </ul>
-          </Section>
-        )}
-      </div>
-    )
-  }
-
-  {
-    story.length === 0 && (constraints.length > 0 || architecture.length > 0) && (
-      <div class="row container">
-        {constraints.length > 0 && (
-          <Section title="Constraints" class="half card">
-            <ul class="bullets">
-              {constraints.map((c) => (
-                <li>{c}</li>
-              ))}
-            </ul>
-          </Section>
-        )}
-        {architecture.length > 0 && (
-          <Section title="Architecture" class="half card">
-            <ul class="bullets">
-              {architecture.map((a) => (
-                <li>{a}</li>
-              ))}
-            </ul>
-          </Section>
-        )}
-      </div>
-    )
-  }
-
-  {
-    next.length > 0 && (
-      <Section title="Next steps" class="container">
-        <ul class="bullets bullets--todo">
-          {next.map((n) => (
-            <li>{n}</li>
-          ))}
-        </ul>
-      </Section>
-    )
-  }
-
-  <Section title="Stack" class="container">
-    <ul class="tags" aria-label={`${title} stack`}>
-      {stack.map((tech) => <li class="tag">{tech}</li>)}
+          </li>
+        )
+      }
+      <li class="rows-item">
+        <h2 class="rows-title">Built with</h2>
+        <p>{stack.join(', ')}</p>
+      </li>
+      <li class="rows-item">
+        <h2 class="rows-title">My part</h2>
+        <p>{role}, {year}</p>
+      </li>
     </ul>
-  </Section>
+  </section>
 
   {
     nextProject.id !== project.id && (
-      <p class="next container">
-        <span class="label muted">Next project</span>
-        <a class="hit" href={`/projects/${nextProject.id}`}>{nextProject.data.title}</a>
-      </p>
+      <a class="case-next" href={`/projects/${nextProject.id}`}>
+        <span class="container case-next-in">
+          <span class="muted">Next project</span>
+          <span class="case-next-title">{nextProject.data.title}</span>
+          <span class="case-next-line">{nextProject.data.tagline}</span>
+        </span>
+      </a>
     )
   }
 </Base>
@@ -206,130 +180,116 @@ const {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+    margin: 0 0 16px;
+    color: var(--band-text);
+  }
+  .crumbs a {
+    color: #fff;
   }
 
-  .crumbs [aria-current] {
-    color: var(--text);
+  /* The first screen gets the lamp; the others sit side by side under it. */
+  .case-shots {
+    padding: 0 0 96px;
   }
-
-  .case-head {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .case-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .case-tagline {
-    font-size: var(--fs-l);
-    font-weight: 600;
-    max-width: 50ch;
-    color: var(--text);
-  }
-
-  .case-desc {
-    font-size: var(--fs-m);
-    max-width: 64ch;
-    color: var(--text);
-  }
-
-  .role {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 8px 16px;
-  }
-
-  .pipeline {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-    font-size: var(--fs-s);
-  }
-
-  .stage {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .arrow {
-    color: var(--muted);
-  }
-
-  .stage-box {
-    display: inline-block;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface);
-    padding: 8px 16px;
-  }
-
-  .stage--step .stage-box {
-    border: 1.5px solid var(--blue);
-    color: var(--blue);
-    font-weight: 500;
-  }
-
-  .stage--gate .stage-box {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-accent);
-    font-weight: 600;
-  }
-
-  /* One centred reading column on the blue band. */
-  .problem {
-    max-width: 800px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding-top: 56px;
-    padding-bottom: 56px;
-  }
-
-  .shots {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-  }
-
-  .shot {
+  .case-shots figure {
     margin: 0;
+  }
+  .case-shots .pl-item {
+    padding-top: 32px;
+  }
+  .case-shots .pl-line {
+    margin-top: 24px;
+  }
+  .case-more {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .case-screen {
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  .case {
+    padding-top: 64px;
+    padding-bottom: 96px;
+  }
+  /* The problem is the one big line on the page. */
+  .case-problem {
+    max-width: 30ch;
+    margin: 0 0 64px;
+    font-family: var(--serif);
+    font-size: var(--fs-l);
+    line-height: 1.35;
+    color: var(--text);
+  }
+  .case-text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 64ch;
+  }
+  .case-list,
+  .case-steps {
+    margin: 0;
+    padding-left: 24px;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-
-  .shot img {
-    width: 100%;
-    height: auto;
-    border: 2px solid var(--border);
-    border-radius: var(--radius);
+  .case-list li::marker,
+  .case-steps li::marker {
+    color: var(--muted);
   }
 
-  .story {
+  .case-next {
+    display: block;
+    background: #0a333d;
+    color: #fff;
+    text-decoration: none;
+  }
+  :global(.night) .case-next {
+    background: #04141a;
+  }
+  .case-next-in {
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    gap: 8px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  .case-next .muted {
+    color: var(--band-text);
+  }
+  .case-next-title {
+    font-family: var(--serif);
+    font-size: var(--fs-xl);
+    line-height: 1.1;
+  }
+  .case-next-line {
+    color: var(--band-text);
+  }
+  .case-next:hover .case-next-title,
+  .case-next:focus-visible .case-next-title {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .case-next:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -6px;
   }
 
-  .problem-text {
-    font-size: var(--fs-l);
-    line-height: 1.5;
-  }
-
-  .next {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 16px;
-    font-weight: 600;
+  @media (max-width: 767.98px) {
+    .case-more {
+      grid-template-columns: 1fr;
+    }
+    .case-problem {
+      margin-bottom: 48px;
+    }
+    .case-next-title {
+      font-size: var(--fs-l);
+    }
   }
 </style>

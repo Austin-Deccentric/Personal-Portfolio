@@ -3,7 +3,7 @@
   "tagline": "Customer voice notes, written out and translated",
   "pitch": "Voice notes in Pidgin, Yorùbá, Igbo and Hausa, transcribed, translated and answered, with a human approving every reply.",
   "description": "A fullstack inbox for small shops. Customers send voice notes in Pidgin, Yorùbá, Igbo, Hausa or English, and the shop sees each one written out, translated and sorted by what the customer wants, with a suggested reply from the shop's own answers.",
-  "role": "Designer and engineer, end to end",
+  "role": "Built alone",
   "category": "AI",
   "year": "2026",
   "status": "shipped",
@@ -34,7 +34,7 @@
     "WhatsApp and Telegram channels behind the same pipeline",
     "Owner/agent roles, rotating refresh tokens, workspace isolation on every query"
   ],
-  "problem": "Nigerian customers send voice notes instead of typing, often mixing Pidgin, Yorùbá, Igbo, Hausa and English in one sentence. A small business owner getting 80 voice notes a day can't listen to them all, agents don't speak every language, and generic chatbots built for typed English give wrong answers where money or health is involved.",
+  "problem": "Customers send voice notes instead of typing, often mixing Pidgin, Yorùbá, Igbo, Hausa and English in one sentence. A shop owner who gets 80 a day can't listen to them all, staff don't speak every language, and chatbots made for typed English get answers wrong when money is involved.",
   "constraints": [
     "A human approves every reply: the AI draft is stored separately from the sent reply",
     "Drafts come only from the business's approved knowledge base; no match means a visible 'needs an agent' flag",
@@ -60,78 +60,80 @@
     "Covered cross-boundary flows (browser → Next.js server → API) with Playwright rather than mocking them"
   ],
   "next": [
-    "Measure transcription accuracy on real local recordings, with consent",
-    "Let many businesses connect their own WhatsApp numbers",
+    "Test accuracy on real recordings, with people's consent",
+    "Let more shops connect their own WhatsApp numbers",
     "Spoken replies in the customer's language",
-    "Billing by minutes processed and team seats"
+    "Billing by minutes of audio and number of staff"
   ],
   "pipeline": [
     {
-      "label": "Upload",
+      "label": "A voice note comes in",
       "kind": "io"
     },
     {
-      "label": "1 Transcribe",
+      "label": "Written out",
       "kind": "step"
     },
     {
-      "label": "2 Translate",
+      "label": "Translated",
       "kind": "step"
     },
     {
-      "label": "3 Tag intent",
+      "label": "Sorted by what the customer wants",
       "kind": "step"
     },
     {
-      "label": "4 Draft reply",
+      "label": "Reply suggested from the shop's own answers",
       "kind": "step"
     },
     {
-      "label": "Human approves",
+      "label": "Staff check it and send",
       "kind": "gate"
-    },
-    {
-      "label": "Send",
-      "kind": "io"
     }
   ],
-  "pipelineNote": "Each step is keyed by (message_id, step). A failed step retries from where it stopped, so finished steps are never re-called or re-billed. Sending without an approval returns 409.",
+  "pipelineNote": "If a step fails, the note picks up from that step, so finished steps never run or get paid for twice.",
   "screenshots": [
     {
-      "src": "/projects/voicedesk/inbox.png",
-      "alt": "VoiceDesk inbox listing customer voice notes with language, intent and status tags",
-      "caption": "The inbox, with each note's language, intent and status."
+      "src": "/projects/voicedesk/inbox.jpg",
+      "w": 1389,
+      "h": 573,
+      "alt": "VoiceDesk inbox listing customer voice notes with language, request and status tags",
+      "caption": "The inbox. Each note shows its language, what the customer wants and where it is."
     },
     {
-      "src": "/projects/voicedesk/note.png",
-      "alt": "A Yorùbá voice note with its transcript, English translation and finished pipeline steps",
-      "caption": "One note: the Yorùbá transcript beside its English translation."
+      "src": "/projects/voicedesk/note.jpg",
+      "w": 1389,
+      "h": 462,
+      "alt": "A Yorùbá voice note with its transcript and English translation",
+      "caption": "A Yorùbá note, written out beside its English translation."
     },
     {
-      "src": "/projects/voicedesk/draft.png",
-      "alt": "A Pidgin voice note with its English translation, a drafted reply from an approved answer and an Approve button",
-      "caption": "A Pidgin order, the drafted reply and its source answer. Nothing is sent until someone approves."
+      "src": "/projects/voicedesk/draft.jpg",
+      "w": 1414,
+      "h": 740,
+      "alt": "A Pidgin voice note with its English translation and a suggested reply",
+      "caption": "A Pidgin order and the suggested reply, with the shop answer it came from."
     }
   ],
   "story": [
     {
       "heading": "What it does",
       "body": [
-        "Each voice note is transcribed, translated and tagged by intent, and VoiceDesk drafts a reply from the business's own approved answers. A staff member reads the draft, edits it if needed and approves it before anything is sent.",
-        "When no approved answer fits, the note is flagged for a person instead of guessed at. Customers can record from a page in their browser, or send notes over WhatsApp and Telegram."
+        "VoiceDesk writes out each voice note, translates it and sorts it by what the customer wants. Then it suggests a reply from the shop's own answers, which staff can edit and send.",
+        "When none of the shop's answers fit, the note goes to a person instead of getting a guess. Customers can record from a page in their browser, or send notes on WhatsApp and Telegram."
       ]
     },
     {
       "heading": "What I built",
       "body": [
-        "I designed and built it end to end: a Next.js and TypeScript inbox with live updates over Server-Sent Events, and a FastAPI and PostgreSQL backend. Owners and agents have separate roles, and each business's notes stay in its own workspace."
+        "The whole app, on my own: the inbox in Next.js and TypeScript, which updates live as notes come in, and the FastAPI and PostgreSQL server behind it. Owners and staff have separate roles, and each shop's notes stay in its own space."
       ]
     },
     {
       "heading": "One hard problem",
       "body": [
-        "Every step calls a paid AI service, so a retry must never pay twice. Each step is stored once per note, and a failed note resumes from the step that broke, so finished steps are never called again. The job queue lives in Postgres, saved in the same transaction as the note, so a note can't arrive without its job.",
-        "I chose ElevenLabs Scribe over Whisper, because Whisper's error rates on Hausa, Igbo and Yorùbá were too high and it has no Pidgin support. Languages with weaker results are labelled beta in the app."
+        "Every step calls a paid AI service, so trying again must never pay twice. Each step is saved once per note, and a note that fails picks up from the step that broke. The work waiting to be done is saved in the same database, at the same moment as the note, so a note can't arrive without it.",
+        "I chose ElevenLabs Scribe over Whisper, because Whisper got too many words wrong in Hausa, Igbo and Yorùbá and doesn't handle Pidgin. Languages with weaker results are marked beta in the app."
       ]
     }
   ],

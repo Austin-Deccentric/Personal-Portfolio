@@ -30,7 +30,9 @@ const projects = defineCollection({
       .default([]),
     pipelineNote: z.string().optional(),
     // Product screenshots shown at the top of the case study.
-    screenshots: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() })).default([]),
+    screenshots: z
+      .array(z.object({ src: z.string(), w: z.number().optional(), h: z.number().optional(), alt: z.string(), caption: z.string().optional() }))
+      .default([]),
     // Short prose sections; when present they replace the bullet lists.
     story: z.array(z.object({ heading: z.string(), body: z.array(z.string()) })).default([]),
     order: z.number().default(99),
