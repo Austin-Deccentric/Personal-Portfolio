@@ -3,14 +3,17 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  /** Lay the header over the page's masthead (used by the homepage hero). */
+  overlayHeader?: boolean;
 }
 
 import '../styles/global.css';
 
 const {
   title,
-  description = 'Software engineer building for African businesses · Python, FastAPI, PostgreSQL · Co-founder, KekeVest',
+  description = 'Augustine Chukwu, fullstack engineer. I build whole web apps in React, Next.js, TypeScript, FastAPI and PostgreSQL, and I am open to new roles.',
   ogImage,
+  overlayHeader = false,
 } = Astro.props;
 
 // Crawlers ignore relative og:image URLs, so resolve against the site.
@@ -23,6 +26,7 @@ const nav = [
   { label: 'Work', href: '/projects', active: path.startsWith('/projects') },
   { label: 'About', href: '/#about', active: false },
   { label: 'Stack', href: '/stack', active: path === '/stack' },
+  { label: 'CV', href: '/Augustine-Chukwu-CV.pdf', active: false },
 ];
 ---
 
@@ -33,7 +37,7 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#FAF6EF" />
+    <meta name="theme-color" content="#F6F5F0" />
     <title>{title}</title>
 
     <meta property="og:title" content={title} />
@@ -47,6 +51,16 @@ const nav = [
     <meta name="twitter:description" content={description} />
     {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
 
+    <script is:inline>
+      // Set before first paint so night pages never flash the day colours.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        if (saved === 'night' || (saved === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) d.classList.add('night');
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -54,14 +68,14 @@ const nav = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="top">
+    <div class:list={["top", { "is-overlay": overlayHeader }]}>
       <header class="site-header container">
         <a class="wordmark hit" href="/" aria-label="Augustine Chukwu, home">
           <svg class="wordmark-mark" viewBox="10 6 100 104" aria-hidden="true" focusable="false">
@@ -71,7 +85,7 @@ const nav = [
           <span class="wordmark-text">Augustine Chukwu</span>
         </a>
         <nav class="nav" aria-label="Primary" data-nav>
-          <!-- Phones: Work / About / Stack fold into this menu; the button sits on the far right, after "Say hello". -->
+          <!-- Phones: Work / About / Stack and "Write to me" fold into this menu, so the bar holds only the logo and one round button. -->
           <div class="nav-links" id="nav-menu" data-nav-menu>
             {
               nav.map((item) => (
@@ -80,8 +94,13 @@ const nav = [
                 </a>
               ))
             }
+            <a class="nav-menu-cta" href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Write to me</a>
           </div>
-          <a class="nav-cta key" href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Say hello</a>
+          <button class="night-toggle" type="button" aria-pressed="false" data-night-toggle>
+            <span class="sr-only">Night mode</span>
+            <span class="night-track" aria-hidden="true"><span class="night-knob"></span></span>
+          </button>
+          <a class="nav-cta" href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Write to me</a>
           <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
             <span class="sr-only">Menu</span>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
@@ -104,11 +123,11 @@ const nav = [
       <div class="site-footer-inner container">
         <div>
           <p class="footer-title">Let's talk.</p>
-          <p class="footer-note">Open to remote software engineering roles, and conversations about KekeVest.</p>
+          <p class="footer-note">Open to fullstack and AI engineering roles, remote or on-site.</p>
         </div>
         <ul class="footer-links">
           <li><a class="hit" href="mailto:chukwuaugust0@gmail.com">Email</a></li>
-          <li><a class="hit" href="https://www.linkedin.com/in/augustine-chukwu-/" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a class="hit" href="https://www.linkedin.com/in/augustinechukwu/" rel="noopener noreferrer">LinkedIn</a></li>
           <li><a class="hit" href="https://github.com/Austin-Deccentric" rel="noopener noreferrer">GitHub</a></li>
         </ul>
       </div>
@@ -116,6 +135,19 @@ const nav = [
     <script>
       // Phone menu: toggle, close on link tap, Escape or a tap outside.
       const nav = document.querySelector<HTMLElement>('[data-nav]');
+      const night = document.querySelector<HTMLButtonElement>('[data-night-toggle]');
+      if (night) {
+        const root = document.documentElement;
+        const sync = () => night.setAttribute('aria-pressed', String(root.classList.contains('night')));
+        sync();
+        night.addEventListener('click', () => {
+          root.classList.toggle('night');
+          try {
+            localStorage.setItem('theme', root.classList.contains('night') ? 'night' : 'day');
+          } catch (e) {}
+          sync();
+        });
+      }
       const toggle = nav?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
       const menu = nav?.querySelector<HTMLElement>('[data-nav-menu]');
       if (nav && toggle && menu) {

@@ -12,21 +12,19 @@
   "docs": "https://naijastay-api.onrender.com/docs",
   "stack": ["Python 3.14", "FastAPI", "SQLModel", "PostgreSQL", "Redis", "Alembic", "Docker", "SlowAPI", "APScheduler", "SSE"],
   "highlights": [
-    "2,814 LOC across domain modules: rooms, bookings, payments, users, auth",
-    "100 automated tests across 13 test files",
     "4-role RBAC (guest, receptionist, housekeeper, manager) via reusable dependencies",
     "Pessimistic locking to prevent double-bookings",
-    "Server-side price calculation — client never trusted for totals",
+    "Server-side price calculation: client never trusted for totals",
     "Redis-backed temporary room holds with expiry",
     "Alembic migrations instead of create_all()",
     "Docker Compose with healthcheck gating so the API waits for Postgres and Redis",
     "SSE streaming for room status, APScheduler for background jobs",
     "Middleware-based request logging and SlowAPI rate limiting"
   ],
-  "problem": "A hotel booking system has to do more than store a reservation. When a guest searches for a room, the system must determine whether that room is genuinely available for the requested dates — not just whether an is_available flag is set. If a guest temporarily holds a room while completing a booking, another guest must not be able to take the same room during that period. And hotel employees should not all have the same level of access.",
+  "problem": "A hotel booking system has to do more than store a reservation. When a guest searches for a room, the system must determine whether that room is genuinely available for the requested dates, not just whether an is_available flag is set. If a guest temporarily holds a room while completing a booking, another guest must not be able to take the same room during that period. And hotel employees should not all have the same level of access.",
   "constraints": [
     "PostgreSQL is the source of truth; Redis is a performance layer, never the authority",
-    "Booking price must be calculated server-side — a client-supplied total is a vulnerability",
+    "Booking price must be calculated server-side: a client-supplied total is a vulnerability",
     "Four roles with genuinely different permissions, not one role with if-statements",
     "Schema changes must be explicit and reproducible across environments",
     "The API must start only when its dependencies are healthy"
@@ -40,9 +38,9 @@
     "Docker Compose orchestrates API + PostgreSQL + Redis with healthchecks and dependency ordering"
   ],
   "decisions": [
-    "Chose pessimistic locking for booking creation — the double-booking window is rare but catastrophic, so correctness beats throughput",
+    "Chose pessimistic locking for booking creation: the double-booking window is rare but catastrophic, so correctness beats throughput",
     "Separated booking status from room-cleaning status: a room is not ready just because the previous booking ended",
-    "Cached read-heavy endpoints only, with invalidation on room or pricing changes — never cached booking operations",
+    "Cached read-heavy endpoints only, with invalidation on room or pricing changes: never cached booking operations",
     "Used SQLModel over raw SQLAlchemy for schema-first models with Pydantic validation, accepting the abstraction cost for development speed",
     "Centralized logging in middleware so routers stay focused on business logic"
   ],

@@ -1,0 +1,75 @@
+---
+interface Props {
+  /** On the projects page the strip above already opens the page, and the link would point to itself. */
+  inPage?: boolean;
+}
+const { inPage = false } = Astro.props;
+
+// Products shown like objects: each screen sits on a simple laptop, lit from above on dark.
+const products = [
+  {
+    name: 'KekeVest',
+    line: 'Keke riders pay weekly until they own their keke. Fleet owners see every payment.',
+    status: 'Live',
+    role: 'Co-founder, lead engineer',
+    img: '/projects/kekevest/home.jpg',
+    img720: '/projects/kekevest/home-720.jpg',
+    w: 1440,
+    h: 813,
+    alt: 'KekeVest home page',
+    link: { href: 'https://app.kekevest.com/', label: 'app.kekevest.com' },
+    more: null,
+  },
+  {
+    name: 'VoiceDesk',
+    line: 'Shops get customer voice notes in five languages, written out and translated.',
+    status: 'Live demo',
+    role: 'Built alone',
+    img: '/projects/voicedesk/inbox.jpg',
+    img720: '/projects/voicedesk/inbox-720.jpg',
+    w: 1389,
+    h: 573,
+    alt: 'VoiceDesk inbox of customer voice notes',
+    link: { href: 'https://voice-desk-two.vercel.app', label: 'Try the demo' },
+    more: { href: '/projects/voicedesk', label: 'How it works' },
+  },
+];
+---
+
+<section class:list={["pl", { "pl--page": inPage }]} id="work" aria-labelledby="work-title">
+  <div class="container">
+    <h2 id="work-title" class="pl-label">Live apps</h2>
+    {
+      products.map((p) => (
+        <article class="pl-item">
+          <div class="pl-lamp" aria-hidden="true" />
+          <div class="pl-laptop">
+            <div class="pl-screen">
+              <img
+                src={p.img}
+                srcset={`${p.img720} 720w, ${p.img} ${p.w}w`}
+                sizes="(max-width: 767px) 100vw, 688px"
+                width={p.w}
+                height={p.h}
+                alt={p.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="pl-base" aria-hidden="true" />
+            <div class="pl-floor" aria-hidden="true" />
+          </div>
+          <h3>{p.name}</h3>
+          <p class="pl-line">{p.line}</p>
+          <p class="pl-spec">
+            <span class="pl-status">{p.status}</span>
+            <span>{p.role}</span>
+            <a href={p.link.href} rel="noopener noreferrer">{p.link.label}</a>
+            {p.more && <a href={p.more.href}>{p.more.label}</a>}
+          </p>
+        </article>
+      ))
+    }
+    {!inPage && <p class="pl-more"><a href="/projects">See all projects</a></p>}
+  </div>
+</section>

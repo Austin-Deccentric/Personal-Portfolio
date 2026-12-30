@@ -1,24 +1,31 @@
 {
   "title": "Iya Ngozi Kitchen",
-  "tagline": "Multi-branch food ordering API",
+  "tagline": "Ordering for a restaurant with three branches",
   "pitch": "One menu per branch, orders tracked from the counter to the kitchen, and staff-only controls nobody else can reach.",
-  "description": "A FastAPI + SQLModel service for a multi-branch Nigerian restaurant: browse the menu per branch, register/sign in, place and track orders — plus staff-only dish and order management, role-gated.",
-  "role": "Backend Engineer",
+  "description": "Ordering for a restaurant with three branches. Each branch has its own menu and prices, customers follow their orders, and only staff can change dishes.",
+  "role": "Built alone",
   "year": "2026",
   "status": "shipped",
-  "featured": true,
+  "featured": false,
   "repo": "https://github.com/Austin-Deccentric/Kitchen-Service",
-  "stack": ["Python 3.14", "FastAPI", "SQLModel", "SQLite", "Argon2", "Pydantic"],
+  "stack": [
+    "Python 3.14",
+    "FastAPI",
+    "SQLModel",
+    "SQLite",
+    "Argon2",
+    "Pydantic"
+  ],
   "highlights": [
     "Multi-branch data model: 3 branches, 5 categories, 20 dishes with per-branch prices and availability",
     "Cookie session auth with Argon2 password hashing via pwdlib",
     "Role-gated staff routes for dish and order management",
-    "Idempotent seed script — safe to re-run",
+    "Idempotent seed script: safe to re-run",
     "Documented ERD in docs/ERD.md",
     "X-Process-Time middleware for request timing",
     "Seeded with 10 customers, 3 staff, and 20 orders for realistic testing"
   ],
-  "problem": "A restaurant with multiple branches needs a menu that differs by location — different dishes, different prices, different availability — while keeping a single ordering and auth system.",
+  "problem": "Each branch of the restaurant sells different dishes at different prices. Most ordering setups assume one menu and one price list, which isn't how this business works.",
   "constraints": [
     "SQLite for zero-infrastructure local development",
     "All routes under /api/v1 with interactive docs at /docs",
@@ -37,9 +44,29 @@
     "Kept auth cookie-based rather than JWT for a server-rendered-friendly session model"
   ],
   "next": [
-    "PostgreSQL migration for production",
-    "Order status notifications",
-    "Branch-level analytics"
+    "Move to PostgreSQL for real traffic",
+    "Tell customers when their order changes",
+    "Show each branch its own sales"
   ],
-  "order": 2
+  "order": 2,
+  "story": [
+    {
+      "heading": "What it does",
+      "body": [
+        "Anyone can browse a branch's menu without signing in. Customers sign up, place orders and follow them from the counter to the kitchen. Staff have their own controls for dishes and orders, and nobody else can reach them."
+      ]
+    },
+    {
+      "heading": "What I built",
+      "body": [
+        "The whole service, on my own, with FastAPI and SQLite, so it runs with a single command. It comes filled with sample branches, dishes, customers, staff and past orders, so anyone can try it straight away."
+      ]
+    },
+    {
+      "heading": "One hard problem",
+      "body": [
+        "Prices belong to a branch, not to a dish. Each branch has its own list of dishes with their price and whether they're available, so one dish can cost more in one branch and be off the menu in another."
+      ]
+    }
+  ]
 }

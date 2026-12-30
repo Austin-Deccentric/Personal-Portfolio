@@ -1,0 +1,62 @@
+---
+// Opener for inner pages: a still strip of the homepage valley with the page heading over it.
+// Pair it with <Base overlayHeader> so the header sits on the sky.
+---
+
+<div class="vs">
+  <svg class="vs-art" viewBox="0 0 1280 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="vs-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a23b" /><stop offset=".8" stop-color="#f6e2b8" /></linearGradient>
+      <linearGradient id="vs-skyn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04141a" /><stop offset=".8" stop-color="#123f48" /></linearGradient>
+      <linearGradient id="vs-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="#0a333d" stop-opacity="0" /><stop offset=".55" stop-color="#0a333d" stop-opacity=".6" /><stop offset="1" stop-color="#0a333d" stop-opacity=".95" /></linearGradient>
+    </defs>
+    <rect width="1280" height="360" fill="url(#vs-sky)" />
+    <rect class="vs-night" width="1280" height="360" fill="url(#vs-skyn)" />
+    <g class="vs-night vs-stars" fill="#f6e2b8"><circle cx="797" cy="126" r="1.3" /><circle cx="1206" cy="126" r="1.3" /><circle cx="37" cy="79" r="0.8" /><circle cx="831" cy="153" r="0.8" /><circle cx="476" cy="148" r="1" /><circle cx="696" cy="98" r="0.8" /><circle cx="936" cy="69" r="0.8" /><circle cx="1173" cy="130" r="0.8" /><circle cx="975" cy="12" r="1.3" /><circle cx="790" cy="22" r="0.8" /><circle cx="1245" cy="1" r="0.8" /><circle cx="1229" cy="28" r="0.8" /><circle cx="370" cy="163" r="1.3" /><circle cx="1121" cy="106" r="0.8" /><circle cx="1204" cy="117" r="1" /><circle cx="382" cy="61" r="0.8" /><circle cx="1198" cy="45" r="1" /><circle cx="386" cy="103" r="0.8" /><circle cx="763" cy="120" r="0.8" /><circle cx="397" cy="139" r="1" /><circle cx="891" cy="31" r="1" /><circle cx="902" cy="10" r="0.8" /><circle cx="1215" cy="61" r="1" /><circle cx="23" cy="134" r="1" /><circle cx="482" cy="143" r="1" /><circle cx="60" cy="31" r="0.8" /><circle cx="152" cy="42" r="1" /><circle cx="441" cy="60" r="1.3" /><circle cx="321" cy="79" r="1.3" /><circle cx="958" cy="136" r="1" /><circle cx="47" cy="161" r="0.8" /><circle cx="267" cy="87" r="1" /><circle cx="1175" cy="58" r="1.3" /><circle cx="698" cy="53" r="1" /><circle cx="392" cy="136" r="1.3" /><circle cx="191" cy="117" r="1" /><circle cx="207" cy="8" r="1.3" /><circle cx="683" cy="69" r="0.8" /><circle cx="948" cy="58" r="1" /><circle cx="583" cy="72" r="0.8" /><circle cx="1253" cy="109" r="1" /><circle cx="428" cy="35" r="1.3" /><circle cx="722" cy="23" r="1" /><circle cx="136" cy="74" r="0.8" /><circle cx="75" cy="72" r="0.8" /><circle cx="580" cy="170" r="0.8" /><circle cx="1249" cy="77" r="1" /><circle cx="882" cy="54" r="1" /><circle cx="373" cy="69" r="0.8" /><circle cx="144" cy="140" r="1.3" /></g>
+    <circle class="vs-sun" cx="900" cy="170" r="44" fill="#fff6e0" />
+    <path class="vs-night" transform="translate(900 165)" d="M-5.01,-39.68 A40,40 0 1,1 34.70,19.89 A36,36 0 0,0 -5.01,-39.68Z" fill="#f6e2b8" />
+      <path class="r1" fill="#9cc7c0" d="M0,360 L0,195 L16,198 L32,200 L48,203 L64,206 L80,209 L96,212 L112,214 L128,216 L144,217 L160,218 L176,218 L192,217 L208,216 L224,214 L240,212 L256,209 L272,206 L288,203 L304,199 L320,196 L336,193 L352,191 L368,189 L384,187 L400,186 L416,186 L432,185 L448,186 L464,186 L480,187 L496,188 L512,189 L528,190 L544,190 L560,191 L576,190 L592,190 L608,188 L624,187 L640,185 L656,182 L672,180 L688,177 L704,174 L720,171 L736,168 L752,166 L768,164 L784,163 L800,162 L816,162 L832,163 L848,164 L864,166 L880,168 L896,171 L912,174 L928,177 L944,181 L960,184 L976,187 L992,189 L1008,191 L1024,193 L1040,194 L1056,194 L1072,195 L1088,194 L1104,194 L1120,193 L1136,192 L1152,191 L1168,190 L1184,190 L1200,189 L1216,190 L1232,190 L1248,192 L1264,193 L1280,195 L1280,360Z" />
+      <path class="r2" fill="#6aa9a5" d="M0,360 L0,224 L16,228 L32,233 L48,238 L64,241 L80,244 L96,245 L112,246 L128,245 L144,244 L160,243 L176,241 L192,240 L208,240 L224,240 L240,240 L256,241 L272,241 L288,242 L304,241 L320,240 L336,238 L352,235 L368,231 L384,226 L400,222 L416,218 L432,214 L448,211 L464,210 L480,209 L496,210 L512,212 L528,215 L544,218 L560,221 L576,223 L592,225 L608,226 L624,227 L640,228 L656,228 L672,228 L688,229 L704,230 L720,232 L736,234 L752,238 L768,241 L784,245 L800,248 L816,250 L832,252 L848,252 L864,250 L880,248 L896,245 L912,241 L928,236 L944,232 L960,229 L976,226 L992,224 L1008,223 L1024,223 L1040,223 L1056,223 L1072,223 L1088,222 L1104,221 L1120,220 L1136,218 L1152,216 L1168,214 L1184,212 L1200,212 L1216,212 L1232,213 L1248,216 L1264,219 L1280,224 L1280,360Z" />
+      <path class="r3" fill="#2f7f80" d="M0,360 L0,292 L16,290 L32,288 L48,286 L64,285 L80,285 L96,286 L112,287 L128,288 L144,289 L160,291 L176,292 L192,293 L208,292 L224,291 L240,290 L256,287 L272,284 L288,280 L304,276 L320,271 L336,267 L352,264 L368,261 L384,259 L400,257 L416,257 L432,257 L448,258 L464,259 L480,260 L496,261 L512,262 L528,262 L544,261 L560,260 L576,258 L592,256 L608,253 L624,251 L640,248 L656,246 L672,244 L688,243 L704,243 L720,243 L736,245 L752,247 L768,251 L784,254 L800,257 L816,261 L832,264 L848,267 L864,269 L880,270 L896,270 L912,270 L928,270 L944,269 L960,268 L976,268 L992,267 L1008,268 L1024,269 L1040,271 L1056,274 L1072,277 L1088,281 L1104,285 L1120,289 L1136,292 L1152,295 L1168,297 L1184,299 L1200,299 L1216,299 L1232,298 L1248,296 L1264,294 L1280,292 L1280,360Z" />
+      <path class="r4" fill="#16585f" d="M0,360 L0,337 L16,338 L32,339 L48,339 L64,338 L80,336 L96,334 L112,331 L128,328 L144,324 L160,320 L176,316 L192,312 L208,308 L224,305 L240,302 L256,300 L272,298 L288,297 L304,297 L320,298 L336,299 L352,301 L368,303 L384,306 L400,309 L416,313 L432,316 L448,319 L464,322 L480,325 L496,327 L512,329 L528,330 L544,331 L560,331 L576,331 L592,330 L608,329 L624,328 L640,327 L656,326 L672,324 L688,323 L704,322 L720,321 L736,320 L752,319 L768,319 L784,318 L800,318 L816,318 L832,317 L848,317 L864,317 L880,316 L896,315 L912,314 L928,313 L944,312 L960,310 L976,309 L992,308 L1008,307 L1024,306 L1040,305 L1056,305 L1072,305 L1088,306 L1104,307 L1120,309 L1136,311 L1152,314 L1168,316 L1184,320 L1200,323 L1216,326 L1232,329 L1248,332 L1264,335 L1280,337 L1280,360Z" />
+    <rect width="1280" height="360" fill="url(#vs-fade)" />
+  </svg>
+  <div class="vs-copy container">
+    <slot />
+  </div>
+</div>
+
+<style is:global>
+  .vs {
+    position: relative;
+    min-height: 360px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    color: #fff;
+    background: #0a333d;
+  }
+  .vs-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .vs-copy {
+    position: relative;
+    width: 100%;
+    padding-top: calc(var(--header-h) + 48px);
+    padding-bottom: 40px;
+  }
+  .vs h1 { margin: 0; color: #fff; }
+  .vs .lede { margin: 16px 0 0; max-width: 600px; color: var(--band-text); }
+  .vs .actions { margin-top: 24px; }
+  .vs .btn:not(.btn-accent) { color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); background: transparent; }
+  .vs .btn-accent { background: var(--accent); color: var(--on-accent); }
+  .vs :focus-visible { outline-color: #fff; }
+  .vs-night { opacity: 0; transition: opacity 1.6s ease; }
+  .vs-sun { transition: opacity 1.2s ease; }
+  .vs path { transition: fill 1.6s ease; }
+  .night .vs-night { opacity: 1; }
+  .night .vs-sun { opacity: 0; }
+  .night .vs .r1 { fill: #1f4d55; }
+  .night .vs .r2 { fill: #173f47; }
+  .night .vs .r3 { fill: #10333b; }
+  .night .vs .r4 { fill: #0a272e; }
+  @media (prefers-reduced-motion: reduce) { .vs-night, .vs-sun, .vs path { transition: none; } }
+</style>

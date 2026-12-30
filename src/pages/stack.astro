@@ -1,38 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
-import Masthead from '../components/Masthead.astro';
+import ValleyStrip from '../components/ValleyStrip.astro';
 import { stackGroups } from '../data/stack';
 ---
 
-<Base title="Stack — Augustine Chukwu">
-  <Masthead slot="masthead">
-    <p class="label">Stack</p>
+<Base title="Stack | Augustine Chukwu" overlayHeader>
+  <ValleyStrip slot="masthead">
     <h1>The tools I build with</h1>
-    <p class="lede">
-      What I reach for when building backend and AI systems, and the frontends that sit on top of
-      them.
-    </p>
-  </Masthead>
+    <p class="lede">The same set on most of my projects, front to back.</p>
+  </ValleyStrip>
 
-  <div class="cards container">
-    {
-      stackGroups.map((group) => (
-        <section class="card">
-          <h2 class="group-title">{group.name}</h2>
-          <p class="muted">{group.desc}</p>
-          <ul class="tags" aria-label={`${group.name} stack`}>
-            {group.items.map((item) => (
-              <li class="tag">{item}</li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
-  </div>
+  <section class="stack container">
+    <ul class="rows">
+      {
+        stackGroups.map((g) => (
+          <li class="rows-item">
+            <h2 class="rows-title">{g.name}</h2>
+            <div>
+              <p>{g.items.join(', ')}</p>
+              {g.desc && <p class="stack-desc muted">{g.desc}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </Base>
 
 <style>
-  .group-title {
-    font-size: 24px;
+  .stack {
+    padding-top: 64px;
+    padding-bottom: 96px;
+  }
+
+  .stack-desc {
+    margin-top: 8px !important;
+    font-size: var(--fs-s);
   }
 </style>

@@ -1,14 +1,23 @@
 {
   "title": "Book Store API",
-  "tagline": "Async book store with Docker deployment",
+  "tagline": "The back end of an online book shop, ready to deploy in one step",
   "pitch": "An async book store API with authors, books and full CRUD, packaged with Docker and ready to deploy.",
-  "description": "A book store API built with FastAPI, SQLModel (async), and PostgreSQL. Full book CRUD with author foreign-key validation, session-cookie auth, and a production-shaped Docker setup.",
-  "role": "Backend Engineer",
+  "description": "Authors, books and sign-in for an online book shop, packaged so it goes live in one step.",
+  "role": "Built alone",
   "year": "2026",
   "status": "shipped",
-  "featured": true,
+  "featured": false,
   "repo": "https://github.com/Austin-Deccentric/Book-Store",
-  "stack": ["Python 3.14", "FastAPI", "SQLModel", "PostgreSQL", "psycopg3", "Docker", "Ruff", "basedpyright"],
+  "stack": [
+    "Python 3.14",
+    "FastAPI",
+    "SQLModel",
+    "PostgreSQL",
+    "psycopg3",
+    "Docker",
+    "Ruff",
+    "basedpyright"
+  ],
   "highlights": [
     "Async SQLAlchemy 2 + psycopg3 with greenlet-safe session management",
     "HttpOnly, SameSite=Lax session cookies with 30-min TTL",
@@ -17,7 +26,7 @@
     "render.yaml for one-click Render deployment",
     "Domain-focused layout: each feature owns its models and routes"
   ],
-  "problem": "A book store API needs full CRUD with referential integrity (books must have valid authors), secure auth, and a deployment path that does not require manual server setup.",
+  "problem": "A shop's catalogue gets messy fast if a book can point to an author who doesn't exist, or if anyone can change it. It also has to go live without someone setting up a server by hand.",
   "constraints": [
     "Async end-to-end: async engine, async sessions, async endpoints",
     "Passwords hashed with pwdlib's recommended hasher",
@@ -36,9 +45,29 @@
     "Added render.yaml so the project deploys with one click, trading platform lock-in for speed"
   ],
   "next": [
-    "Pagination and filtering on book list",
-    "Search endpoint",
-    "CI pipeline running ruff and basedpyright"
+    "Page through and filter the book list",
+    "Search by title and author",
+    "Automatic checks on every change"
   ],
-  "order": 3
+  "order": 3,
+  "story": [
+    {
+      "heading": "What it does",
+      "body": [
+        "It keeps the shop's books and authors, and only people who have signed in can add or change them. Every book must belong to a real author, so the catalogue can't fill up with broken links."
+      ]
+    },
+    {
+      "heading": "What I built",
+      "body": [
+        "The whole service, on my own, with FastAPI and PostgreSQL. It runs in Docker, and one settings file deploys it to Render in a single step. Sign-in uses secure cookies, and books and users each keep their own code, so a new feature has one obvious home."
+      ]
+    },
+    {
+      "heading": "One hard problem",
+      "body": [
+        "Most of the app's time goes on waiting for the database, so everything runs asynchronously, from the routes down to the database driver. Each request gets its own database session, because a shared one can mix up requests that arrive at the same time."
+      ]
+    }
+  ]
 }

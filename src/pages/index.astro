@@ -1,311 +1,129 @@
 ---
 import Base from '../layouts/Base.astro';
-import ReadingRoomHero from '../components/hero/ReadingRoomHero.astro';
+import ValleyHero from '../components/hero/ValleyHero.astro';
+import ProductsLit from '../components/home/ProductsLit.astro';
 import Section from '../components/Section.astro';
-import { getCollection } from 'astro:content';
-import { statusInfo } from '../data/status';
 
-const featured = (await getCollection('projects'))
-  .filter((p) => p.data.featured)
-  .sort((a, b) => a.data.order - b.data.order);
-
-// The route: featured projects as stops, with KekeVest as the second stop.
-const projectStops = featured.map((p) => ({
-  meta: `${p.data.category} · ${statusInfo[p.data.status].label}`,
-  title: p.data.title,
-  line: p.data.pitch ?? p.data.tagline,
-  href: `/projects/${p.id}`,
-  lit: p.data.status === 'shipped',
-}));
-const stops = [
-  ...projectStops.slice(0, 1),
-  {
-    meta: 'Startup · Live',
-    title: 'KekeVest',
-    line: 'Riders pay weekly and end up owning their keke. Owners see every payment. Nobody loses a tricycle over a missing record.',
-    href: '#kekevest',
-    lit: true,
-  },
-  ...projectStops.slice(1),
-].map((stop, i) => ({ ...stop, no: String(i + 1).padStart(2, '0') }));
+const jobs = [
+  { where: 'KekeVest', what: 'Co-founder and engineering lead', when: '2026 to now' },
+  { where: 'Chukson Pharmacy', what: 'Lead data analyst', when: '2024 to 2026' },
+  { where: 'Fermond Nigeria', what: 'Data analyst', when: '2023' },
+  { where: 'Juvenix', what: 'Data science intern', when: '2021 to 2022' },
+];
 ---
 
-<Base title="Augustine (Austin) Chukwu — Software engineer">
-  <ReadingRoomHero slot="masthead" />
-
-  <Section id="work" class="container">
-    <div class="section-head">
-      <h2>The route so far</h2>
-      <span class="label muted">{stops.length} stops · more coming</span>
-    </div>
-    <ol class="route">
-      {
-        stops.map((stop) => (
-          <li class="stop">
-            <span class="stop-rail" aria-hidden="true">
-              <span class:list={['stop-dot', { 'stop-dot--lit': stop.lit }]} />
-            </span>
-            <a class="stop-body" href={stop.href}>
-              <span class="label muted">Stop {stop.no} · {stop.meta}</span>
-              <span class="stop-title">{stop.title} →</span>
-              <span class="stop-line">{stop.line}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-    <p><a href="/projects" class="btn">See all projects</a></p>
-  </Section>
-
-  <section class="band" aria-labelledby="why-title">
-    <div class="why container">
-      <div class="why-head">
-        <p class="label">Why I build</p>
-        <h2 id="why-title">Software should work for the <span class="accent">people</span> in front of you.</h2>
-      </div>
-      <div class="prose why-body">
-        <p>
-          A shop owner gets voice notes all day, in Pidgin, Igbo and English, and answers every one
-          by hand. A keke rider pays every week for months, then loses the tricycle over two missed
-          payments, because nobody kept a record.
-        </p>
-        <p>
-          Most software isn't built with them in mind. I build for exactly these people: tools that
-          understand how they talk, keep honest records, and still work when the network doesn't.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <Section class="container">
-    <h2>What brings you here?</h2>
-    <div class="cards cards--2">
-      <div class="card">
-        <h3>Hiring an engineer</h3>
-        <p>Tested Python and FastAPI systems, with case studies showing how each one was built.</p>
-        <a href="/projects" class="hit card-link">See case studies →</a>
-      </div>
-      <div class="card">
-        <h3>Investing in KekeVest</h3>
-        <p>A fairer path to tricycle ownership, with every payment recorded.</p>
-        <a href="#kekevest" class="hit card-link">Read the KekeVest story →</a>
-      </div>
-    </div>
-  </Section>
-
-  <Section id="kekevest" class="container">
-    <div class="kv">
-      <div class="kv-head">
-        <p class="label">Currently building</p>
-        <h2>KekeVest</h2>
-        <span class="sticker kv-sticker">Co-founder &amp; team lead</span>
-      </div>
-      <p class="kv-lede">
-        A managed keke (tricycle) fleet and rider-ownership platform. Riders lease a keke and pay
-        their way to owning it; asset owners watch their vehicles and collections on a ledger nobody
-        can quietly edit.
-      </p>
-      <p class="muted kv-part">
-        My part: the core domain tables, rider sign-up and office appointments, offers, contracts
-        and repayment schedules, the double-entry ledger, and the rider portal.
-      </p>
-      <ul class="tags" aria-label="KekeVest stack">
-        <li class="tag">FastAPI</li>
-        <li class="tag">SQLModel</li>
-        <li class="tag">PostgreSQL + PostGIS</li>
-        <li class="tag">Next.js</li>
-        <li class="tag">TypeScript</li>
-        <li class="tag">Paystack</li>
-      </ul>
-      <div class="actions">
-        <a href="https://www.kekevest.com/" class="btn btn-primary" rel="noopener noreferrer">Visit kekevest.com ↗</a>
-      </div>
-    </div>
-  </Section>
+<Base title="Augustine (Austin) Chukwu, fullstack engineer" overlayHeader>
+  <Fragment slot="masthead">
+    <ValleyHero />
+    <ProductsLit />
+  </Fragment>
 
   <Section id="about" class="container">
-    <h2>About</h2>
-    <div class="prose">
-      <p>
-        I like building things end to end — the API, the database behind it, and the screen
-        someone actually taps. Before software, I spent five years turning data into decisions,
-        which is why I care so much about honest records and systems that don't break.
-      </p>
-      <p>
-        Most of what I know came from breaking something and refusing to leave it broken, usually
-        later at night than I'd admit. Lately that's been
-        <a href="/projects/voicedesk">VoiceDesk</a>. A lot of people here send voice notes instead
-        of typing, so I built an inbox that listens, translates and drafts a reply, then waits for a
-        real person to say yes before anything goes out.
-      </p>
-      <p>Friends call me Austin. When I'm not at the keyboard, I'm usually at the gym.</p>
+    <div class="about">
+      <img
+        class="about-photo"
+        src="/photo.jpg"
+        width="900"
+        height="1125"
+        alt="Augustine Chukwu"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="about-text">
+        <h2>I'm Austin, and I stay after launch.</h2>
+        <p>
+          I build the whole app: the screens, the server and the database. Then I keep watching
+          it once it's live, because that's when most bugs turn up. Mostly React and Next.js, with Python
+          and Postgres behind them.
+        </p>
+        <p>
+          I want a team that ships often and is honest about what broke. I'm on UTC+1, which overlaps the European day and New York mornings.
+        </p>
+        <ul class="jobs" aria-label="Where I've worked">
+          {
+            jobs.map((j) => (
+              <li>
+                <span class="jobs-where">{j.where}</span>
+                <span class="jobs-what">{j.what}</span>
+                <span class="jobs-when muted">{j.when}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="actions">
+          <a href="/contact" class="btn btn-primary">Write to me</a>
+          <a href="/Augustine-Chukwu-CV.pdf" class="btn">Download my CV</a>
+        </div>
+      </div>
     </div>
   </Section>
 </Base>
 
 <style>
-  .route {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .stop {
-    display: flex;
-    gap: 28px;
-  }
-
-  .stop-rail {
-    flex-shrink: 0;
-    width: 44px;
-    display: flex;
-    flex-direction: column;
+  .about {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 64px;
     align-items: center;
   }
 
-  /* Dashed road between stops; the last stop has none. */
-  .stop-rail::after {
-    content: "";
-    flex-grow: 1;
-    border-left: 4px dashed var(--blue);
+  .about-photo {
+    display: block;
+    width: 320px;
+    height: 400px;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: 160px 160px 8px 8px;
   }
 
-  .stop:last-child .stop-rail::after {
-    border-color: transparent;
-  }
-
-  .stop-dot {
-    flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 4px solid var(--blue);
-    background: var(--bg);
-  }
-
-  .stop-dot--lit {
-    background: var(--accent);
-  }
-
-  .stop-body {
-    flex-grow: 1;
-    min-width: 0;
+  .about-text {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 4px 0 40px;
-    text-decoration: none;
-    color: var(--text);
+    gap: 16px;
+    max-width: 560px;
   }
 
-  .stop-title {
-    font-size: clamp(28px, 4vw, 36px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    color: var(--blue);
+  .about-text .actions {
+    margin-top: 16px;
   }
 
-  .stop-body:hover .stop-title {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
+  /* Work history: one line per job, so a recruiter sees the path at a glance. */
+  .jobs {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
   }
-
-  .stop-line {
-    font-size: 18px;
-    max-width: 62ch;
+  .jobs li {
+    display: grid;
+    grid-template-columns: 160px 1fr auto;
+    gap: 4px 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
   }
-
-  .why {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 32px 56px;
-    padding-top: 72px;
-    padding-bottom: 72px;
+  .jobs-where {
+    font-weight: 600;
   }
-
-  .why-head {
-    flex: 1 1 300px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .why-body {
-    flex: 999 1 460px;
-    min-width: 0;
-    font-size: 18px;
-    color: #e4e9f0;
-  }
-
-  .card-link {
-    margin-top: auto;
-    font-weight: 700;
-  }
-
-  .kv {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 40px;
-    border-radius: 24px;
-    background: var(--accent-tint);
-  }
-
-  .kv-head {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .kv-sticker {
-    position: absolute;
-    right: 40px;
-    top: 40px;
-  }
-
-  .kv-lede {
-    font-size: 20px;
-    font-weight: 500;
-    max-width: 60ch;
-  }
-
-  .kv-part {
-    max-width: 68ch;
-    color: var(--text);
-  }
-
-  .kv .tag {
-    background: rgba(250, 246, 239, 0.7);
-    border-color: rgba(18, 53, 91, 0.25);
-    color: var(--text);
+  @media (max-width: 767.98px) {
+    .jobs li {
+      grid-template-columns: 1fr auto;
+    }
+    .jobs-what {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
   }
 
   @media (max-width: 767.98px) {
-    .stop {
-      gap: 16px;
+    .about {
+      grid-template-columns: 1fr;
+      gap: 32px;
     }
 
-    .stop-rail {
-      width: 32px;
-    }
-
-    .stop-dot {
-      width: 28px;
-      height: 28px;
-      border-width: 3px;
-    }
-
-    .kv {
-      padding: 24px;
-    }
-
-    .kv-sticker {
-      position: static;
-      align-self: flex-start;
-      transform: rotate(-3deg);
-      font-size: 12px;
-      padding: 8px 12px;
+    .about-photo {
+      width: min(320px, 100%);
+      height: auto;
+      aspect-ratio: 4 / 5;
     }
   }
 </style>
